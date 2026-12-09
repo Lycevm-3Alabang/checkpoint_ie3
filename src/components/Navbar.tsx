@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Candy, Snowflake, Layers, Database, ShieldCheck } from "lucide-react";
+import { BookOpen, CandyCane, Snowflake, Layers, Database, ShieldCheck } from "lucide-react";
 
 const navItems = [
   { label: "Home", href: "/", icon: null },
@@ -25,7 +25,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
             <div className="w-9 h-9 rounded-lg bg-red-700 flex items-center justify-center group-hover:shadow-lg group-hover:shadow-red-500/20 transition-shadow">
-              <Candy className="w-5 h-5 text-white" />
+              <CandyCane className="w-5 h-5 text-white" />
             </div>
             <span className="text-lg font-bold gradient-text hidden sm:inline">
               <Snowflake className="w-4 h-4 inline mr-1" /> API Explainer
