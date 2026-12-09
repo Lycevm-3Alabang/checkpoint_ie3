@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Snowflake } from "lucide-react";
+import { Bell } from "lucide-react";
 import Mermaid from "@/components/Mermaid";
 import type { WikiSection } from "@/lib/wikiSections";
 
@@ -20,7 +20,7 @@ export default function WeekWiki({
 }) {
   return (
     <div className="fade-in">
-      <section className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 p-6 sm:p-10 mb-10">
+      <section className="relative overflow-hidden rounded-3xl border border-red-100 bg-white p-6 sm:p-10 mb-10">
         <div className="absolute inset-0 -z-10 bg-none" />
         <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 items-center">
           <div>
@@ -33,7 +33,7 @@ export default function WeekWiki({
               <Link href={`${basePath}/${sections[0].slug}`} className="rounded-xl bg-red-700 px-5 py-3 text-sm font-semibold text-white hover:bg-red-600 transition-colors">
                 Start reading →
               </Link>
-              <Link href={`${basePath}/visuals`} className="rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-300 hover:bg-slate-800 transition-colors">
+              <Link href={`${basePath}/visuals`} className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
                 See diagrams
               </Link>
             </div>
@@ -58,7 +58,7 @@ export default function WeekWiki({
             <Link key={section.slug} href={`${basePath}/${section.slug}`} className="wiki-card card-hover">
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div className={`wiki-icon wiki-accent-${section.accent ?? "indigo"}`}>
-  {section.slug === "visuals" ? <Snowflake className="w-4 h-4" /> : index + 1}
+  {section.slug === "visuals" ? <Bell className="w-4 h-4" /> : index + 1}
 </div>
                 {section.kicker && <span className="wiki-kicker">{section.kicker}</span>}
               </div>

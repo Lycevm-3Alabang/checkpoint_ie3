@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, CandyCane, Snowflake, Layers, Database, ShieldCheck } from "lucide-react";
+import { CandyCane, Snowflake, Bell, Gift, TreePine, Star, Sparkles } from "lucide-react";
 
 const navItems = [
-  { label: "Home", href: "/", icon: null },
-  { label: "Week 1", href: "/week1", icon: BookOpen },
-  { label: "Week 2", href: "/week2", icon: Layers },
-  { label: "Week 3", href: "/week3", icon: Database },
-  { label: "Week 4", href: "/week4", icon: ShieldCheck },
+  { label: "Home", href: "/", icon: null, symbol: null },
+  { label: "Week 1", href: "/week1", icon: Bell, symbol: "🎄" },
+  { label: "Week 2", href: "/week2", icon: CandyCane, symbol: "🍭" },
+  { label: "Week 3", href: "/week3", icon: Gift, symbol: "🎁" },
+  { label: "Week 4", href: "/week4", icon: TreePine, symbol: "🔔" },
+  { label: "Greeting", href: "/greeting", icon: Star, symbol: "⭐" },
 ];
 
 const weekRoutes = ["/week1", "/week2", "/week3", "/week4"];
@@ -19,7 +20,7 @@ export default function Navbar() {
   const isWeekPage = weekRoutes.includes(pathname);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-slate-800/60 bg-slate-950/80 backdrop-blur-xl">
+    <nav className="sticky top-0 z-50 border-b border-red-100 bg-white/95 backdrop-blur-xl">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -28,7 +29,7 @@ export default function Navbar() {
               <CandyCane className="w-5 h-5 text-white" />
             </div>
             <span className="text-lg font-bold gradient-text hidden sm:inline">
-              <Snowflake className="w-4 h-4 inline mr-1" /> API Explainer
+              <Sparkles className="w-4 h-4 inline mr-1" /> API Explainer
             </span>
           </Link>
 
@@ -43,11 +44,12 @@ export default function Navbar() {
                   className={`nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     pathname === item.href ||
                     (isWeekPage && pathname.startsWith(item.href))
-                      ? "text-red-300 bg-red-500/10"
-                      : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/50"
+                      ? "text-red-700 bg-green-50"
+                      : "text-slate-600 hover:text-red-700 hover:bg-green-50"
                   }`}
                 >
                   {Icon && <Icon className="w-4 h-4" />}
+                  {item.symbol && <span className="nav-symbol" aria-hidden="true">{item.symbol}</span>}
                   <span>{item.label}</span>
                 </Link>
               );
