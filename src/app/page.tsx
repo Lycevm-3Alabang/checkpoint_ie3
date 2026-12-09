@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, Layers, Database, ShieldCheck, ArrowRight, Snowflake, TreePine, Gift } from "lucide-react";
+import { BookOpen, Layers, Database, ShieldCheck, ArrowRight, Snowflake, Candy, Gift } from "lucide-react";
 import Mermaid from "@/components/Mermaid";
 
 const weeks = [
@@ -49,14 +49,14 @@ export default function HomePage() {
   return (
     <div className="fade-in">
       <section className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 p-6 sm:p-10 mb-10">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.18),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.12),transparent_30%)]" />
+        <div className="absolute inset-0 -z-10 bg-none" />
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 items-center">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300 mb-5">
-              <Snowflake className="w-4 h-4" /> Christmas visual wiki · markdown-sourced
+              <Snowflake className="w-4 h-4" /> Candy cane visual wiki · markdown-sourced
             </div>
             <h1 className="text-4xl sm:text-6xl font-extrabold leading-tight mb-5 gradient-text">
-  <TreePine className="w-10 h-10 inline mr-2 text-emerald-300" /> API Lessons, Mapped.
+  <Candy className="w-10 h-10 inline mr-2 text-emerald-300" /> API Lessons, Mapped.
 </h1>
             <p className="text-lg text-slate-400 leading-relaxed max-w-2xl">
               A beginner-friendly ASP.NET Core reviewer. Every page renders <strong>`.md` content</strong>; diagrams explain concepts, flows, comparisons, and mappings. No ReactJS lessons. Frosted diagrams, holly accents, and festive checklists included.

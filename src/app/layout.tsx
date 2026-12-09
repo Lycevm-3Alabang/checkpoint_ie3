@@ -21,15 +21,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${fira.variable}`}>
-      <body className="christmas-theme min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-red-500/30">
+      <body className="christmas-theme candy-cane-theme min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-red-500/30">
         <Snowfall />
         <div className="christmas-ribbon" aria-hidden="true">
-          <span>🎄</span>
-          <span>Christmas learning mode</span>
+          <span>🍬</span>
+          <span>Candy cane learning mode</span>
           <span>·</span>
-          <span>Frosted diagrams</span>
+          <span>Striped diagrams</span>
           <span>·</span>
-          <span>Holly accents</span>
+          <span>Peppermint accents</span>
           <span>·</span>
           <span>Happy studying</span>
         </div>

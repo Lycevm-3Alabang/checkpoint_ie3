@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TreePine } from "lucide-react";
+import { Candy } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -10,7 +10,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center">
-                <TreePine className="w-4 h-4 text-white" />
+                <Candy className="w-4 h-4 text-white" />
               </div>
               <span className="text-base font-bold gradient-text">API Explainer</span>
             </div>

@@ -441,3 +441,83 @@
     font-weight: 700;
   }
 }
+
+@layer components {
+  /* Flat Candy Cane overrides: no gradient text / gradient buttons / gradient cards */
+  .candy-cane-theme {
+    background-image: none !important;
+    background-color: #0f172a;
+  }
+
+  .candy-cane-theme .gradient-text {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: #dc2626;
+  }
+
+  .candy-cane-theme .nav-link::after { background: #dc2626 !important; }
+
+  .candy-cane-theme .christmas-ribbon {
+    background-color: #fff7ed !important;
+    background-image: none !important;
+    color: #b91c1c !important;
+    border: 1px solid rgba(220,38,38,.45) !important;
+  }
+
+  .candy-cane-theme .diagram-container {
+    background: #0f172a !important;
+    border: 1px solid rgba(220,38,38,.45) !important;
+    box-shadow: none !important;
+  }
+
+  .candy-cane-theme .wiki-card {
+    background: #0f2d23 !important;
+    border: 1px solid rgba(220,38,38,.35) !important;
+  }
+  .candy-cane-theme .wiki-card:hover { border-color: #dc2626 !important; }
+  .candy-cane-theme .wiki-card h3 { color: #fff7ed; }
+  .candy-cane-theme .wiki-card p { color: #d1fae5; }
+
+  .candy-cane-theme .wiki-kicker {
+    background: transparent !important;
+    color: #fca5a5 !important;
+    border-color: rgba(220,38,38,.35) !important;
+  }
+
+  .candy-cane-theme .wiki-icon,
+  .candy-cane-theme .wiki-accent-indigo,
+  .candy-cane-theme .wiki-accent-cyan,
+  .candy-cane-theme .wiki-accent-emerald,
+  .candy-cane-theme .wiki-accent-amber,
+  .candy-cane-theme .wiki-accent-rose,
+  .candy-cane-theme .wiki-accent-violet {
+    background: #dc2626 !important;
+    background-image: none !important;
+    color: #fff7ed !important;
+  }
+
+  .candy-cane-theme .wiki-accent-cyan,
+  .candy-cane-theme .wiki-accent-emerald { background-color: #15803d !important; }
+  .candy-cane-theme .wiki-accent-amber { background-color: #d4af37 !important; color: #111827 !important; }
+
+  .candy-cane-theme .card-hover:hover { box-shadow: none !important; }
+
+  .candy-cane-theme .markdown-body h1::before { content: '🍬'; }
+  .candy-cane-theme .markdown-body h2::before { content: '❄'; color: #dc2626; }
+  .candy-cane-theme .markdown-body a { color: #fca5a5; }
+  .candy-cane-theme .markdown-body h3 { color: #fca5a5; }
+
+  .candy-cane-theme .mermaid-diagram {
+    background: #0f172a !important;
+    border: 1px solid rgba(220,38,38,.35) !important;
+  }
+
+  .candy-cane-theme .christmas-pill {
+    background: transparent !important;
+    border-color: rgba(220,38,38,.35) !important;
+    color: #fca5a5 !important;
+  }
+}
