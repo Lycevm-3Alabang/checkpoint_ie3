@@ -20,7 +20,7 @@ export default function WeekWiki({
 }) {
   return (
     <div className="fade-in">
-      <section className="relative overflow-hidden rounded-3xl border border-red-100 bg-white p-6 sm:p-10 mb-10">
+      <section className="relative overflow-hidden rounded-3xl border border-green-100 bg-white p-6 sm:p-10 mb-10">
         <div className="absolute inset-0 -z-10 bg-none" />
         <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 items-center">
           <div>
@@ -30,7 +30,7 @@ export default function WeekWiki({
             <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight mb-4 gradient-text">{title}</h1>
             <p className="text-slate-400 text-lg leading-relaxed max-w-2xl">{subtitle}</p>
             <div className="flex flex-wrap gap-3 mt-8">
-              <Link href={`${basePath}/${sections[0].slug}`} className="rounded-xl bg-red-700 px-5 py-3 text-sm font-semibold text-white hover:bg-red-600 transition-colors">
+              <Link href={`${basePath}/${sections[0].slug}`} className="rounded-xl bg-green-800 px-5 py-3 text-sm font-semibold text-white hover:bg-green-700 transition-colors">
                 Start reading →
               </Link>
               <Link href={`${basePath}/visuals`} className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">

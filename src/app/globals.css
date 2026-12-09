@@ -558,7 +558,6 @@
   .candy-cane-theme nav a:hover,
   .candy-cane-theme footer a:hover { color: #b91c1c !important; }
   .candy-cane-theme nav a:hover { background-color: #fee2e2 !important; }
-  .candy-cane-theme nav a.bg-red-500\/10 { background-color: #fee2e2 !important; color: #b91c1c !important; }
 
   .candy-cane-theme .christmas-ribbon {
     background-color: #ffffff !important;
@@ -870,4 +869,82 @@
   }
   .greeting-card h2 { font-size: .95rem; line-height: 1.45; margin-bottom: .45rem; }
   .greeting-card p { color: #6f6258; font-size: .875rem; line-height: 1.55; }
+}
+
+@layer components {
+  /* Final light green + white + warm paper; no red + white + green mixing */
+  .candy-cane-theme {
+    background-color: #f8fbf5 !important;
+    color: #1f2937 !important;
+  }
+
+  .candy-cane-theme h1,
+  .candy-cane-theme h2,
+  .candy-cane-theme h3,
+  .candy-cane-theme h4 { color: #14532d !important; }
+
+  .candy-cane-theme .gradient-text { color: #14532d !important; }
+  .candy-cane-theme .nav-link::after { background-color: #15803d !important; }
+
+  .candy-cane-theme nav,
+  .candy-cane-theme footer {
+    border-color: #d7ead8 !important;
+    background-color: #ffffff !important;
+  }
+  .candy-cane-theme nav a,
+  .candy-cane-theme footer a { color: #4b5563 !important; }
+  .candy-cane-theme nav a:hover,
+  .candy-cane-theme footer a:hover { color: #14532d !important; }
+  .candy-cane-theme nav a:hover { background-color: #ecfdf5 !important; }
+  .candy-cane-theme nav a[class*="bg-green-50"] {
+    background-color: #ecfdf5 !important;
+    color: #14532d !important;
+  }
+
+  .candy-cane-stripe,
+  .candy-cane-theme .candy-cane-stripe {
+    background-image: repeating-linear-gradient(90deg, #15803d 0 18px, #ffffff 18px 36px) !important;
+  }
+
+  .candy-cane-theme .wiki-card::before,
+  .candy-cane-theme .diagram-container::before {
+    background-image: repeating-linear-gradient(90deg, #15803d 0 14px, #ffffff 14px 28px) !important;
+  }
+
+  .candy-cane-theme .diagram-container { border-color: #d7ead8 !important; }
+  .candy-cane-theme .wiki-card {
+    border-color: #d7ead8 !important;
+    background-color: #ffffff !important;
+  }
+  .candy-cane-theme .wiki-card:hover { border-color: #15803d !important; }
+  .candy-cane-theme .wiki-card h3 { color: #14532d !important; }
+  .candy-cane-theme .wiki-card p { color: #4b5563 !important; }
+
+  .candy-cane-theme .wiki-kicker {
+    background-color: #ecfdf5 !important;
+    color: #14532d !important;
+    border-color: #bbf7d0 !important;
+  }
+
+  .candy-cane-theme .wiki-icon,
+  .candy-cane-theme .wiki-accent-indigo,
+  .candy-cane-theme .wiki-accent-cyan,
+  .candy-cane-theme .wiki-accent-emerald,
+  .candy-cane-theme .wiki-accent-amber,
+  .candy-cane-theme .wiki-accent-rose,
+  .candy-cane-theme .wiki-accent-violet { background-color: #15803d !important; }
+
+  .candy-cane-theme .markdown-body a,
+  .candy-cane-theme .markdown-body li::marker,
+  .candy-cane-theme .markdown-body h3 { color: #14532d !important; }
+  .candy-cane-theme .inline-code {
+    background-color: #ecfdf5 !important;
+    color: #14532d !important;
+    border-color: #bbf7d0 !important;
+  }
+  .candy-cane-theme .markdown-body table,
+  .candy-cane-theme .markdown-body th,
+  .candy-cane-theme .markdown-body td { border-color: #d7ead8 !important; }
+  .candy-cane-theme .markdown-body thead { background-color: #f0fdf4 !important; }
+  .candy-cane-theme .markdown-body tbody tr:nth-child(even) { background-color: #f7fbf5 !important; }
 }

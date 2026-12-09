@@ -22,7 +22,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${fira.variable}`}>
-      <body className="christmas-theme candy-cane-theme min-h-screen bg-white text-slate-800 font-sans selection:bg-red-500/30">
+      <body className="christmas-theme candy-cane-theme min-h-screen bg-white text-slate-800 font-sans selection:bg-green-500/30">
         <Snowfall />
         <Navbar />
         <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

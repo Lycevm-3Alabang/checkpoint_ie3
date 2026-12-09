@@ -6,10 +6,10 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 export default function Collapsible({ title, children }: { title: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border border-red-100 rounded-xl overflow-hidden bg-white">
+    <div className="border border-green-100 rounded-xl overflow-hidden bg-white">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-5 py-4 hover:bg-red-50 transition-colors"
+        className="w-full flex items-center justify-between px-5 py-4 hover:bg-green-50 transition-colors"
       >
         <span className="font-semibold text-slate-800">{title}</span>
         {open ? <ChevronUp className="w-5 h-5 text-slate-500" /> : <ChevronDown className="w-5 h-5 text-slate-500" />}

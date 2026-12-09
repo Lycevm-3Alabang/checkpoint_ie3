@@ -55,11 +55,11 @@ const weeks = [
 export default function HomePage() {
   return (
     <div className="fade-in">
-      <section className="relative overflow-hidden rounded-3xl border border-red-100 bg-white p-6 sm:p-10 mb-10">
+      <section className="relative overflow-hidden rounded-3xl border border-green-100 bg-white p-6 sm:p-10 mb-10">
         <div className="candy-cane-stripe mb-6" aria-hidden="true" />
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700 mb-5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-semibold text-green-700 mb-5">
               <CandyCane className="w-4 h-4" /> Candy cane visual wiki · markdown-sourced
             </div>
             <h1 className="text-4xl sm:text-6xl font-extrabold leading-tight mb-5 gradient-text">
@@ -71,7 +71,7 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3 mt-8">
               <Link
                 href="/week1"
-                className="inline-flex items-center gap-2 rounded-xl bg-red-700 px-5 py-3 text-sm font-semibold text-white hover:bg-red-600 transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl bg-green-700 px-5 py-3 text-sm font-semibold text-white hover:bg-green-600 transition-colors"
               >
                 Start Week 1 <ArrowRight className="w-4 h-4" />
               </Link>
@@ -103,7 +103,7 @@ export default function HomePage() {
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
             <h2 className="text-2xl font-bold text-slate-900 mb-2">
-              <Gift className="w-5 h-5 inline mr-1 text-red-700" /> Explore Weeks
+              <Gift className="w-5 h-5 inline mr-1 text-green-700" /> Explore Weeks
             </h2>
             <p className="text-sm text-slate-500">Each week splits into wiki sub-pages instead of one monolithic page.</p>
           </div>
@@ -116,7 +116,7 @@ export default function HomePage() {
             return (
               <Link key={week.id} href={week.href} className="wiki-card card-hover">
                 <div className="flex items-start justify-between gap-4 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-red-700 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-xl bg-green-700 flex items-center justify-center">
                     <Icon className="w-5 h-5 text-white" />
                   </div>
                   <span className="wiki-kicker">Week {week.id}</span>

@@ -35,14 +35,14 @@ export default function GuideSectionPage({
       </nav>
 
       {/* Section header */}
-      <header className="mb-8 rounded-2xl border border-red-100 bg-white p-6">
+      <header className="mb-8 rounded-2xl border border-green-100 bg-white p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
             {current.kicker && <div className="wiki-kicker mb-3 inline-block"><Bell className="w-3 h-3 inline mr-1" />{current.kicker}</div>}
             <h1 className="text-3xl font-extrabold text-slate-100 leading-tight">{current.title}</h1>
             <p className="text-slate-400 mt-3 leading-relaxed">{current.description}</p>
           </div>
-          <Link href={`${basePath}/visuals`} className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-100">
+          <Link href={`${basePath}/visuals`} className="rounded-lg border border-green-300 bg-green-50 px-3 py-2 text-sm font-semibold text-green-700 hover:bg-green-100">
             <Sparkles className="w-4 h-4 inline mr-1" /> Visual maps
           </Link>
         </div>
@@ -56,8 +56,8 @@ export default function GuideSectionPage({
             href={`${basePath}/${s.slug}`}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors ${
               s.slug === current.slug
-                ? "border-red-300 bg-red-50 text-red-700"
-                : "border-slate-200 text-slate-500 hover:text-red-700 hover:bg-red-50"
+                ? "border-green-300 bg-green-50 text-green-700"
+                : "border-slate-200 text-slate-500 hover:text-green-700 hover:bg-green-50"
             }`}
           >
             <Bell className="w-3 h-3 inline mr-1" />
