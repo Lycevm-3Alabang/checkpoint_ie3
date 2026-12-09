@@ -7,7 +7,7 @@ export default function Mermaid({ chart }: { chart: string }) {
   const reactId = useId();
   const id = reactId.replace(/[^a-zA-Z0-9]/g, "");
   const [svg, setSvg] = useState("");
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -24,10 +24,10 @@ export default function Mermaid({ chart }: { chart: string }) {
 
         if (!cancelled) {
           setSvg(result.svg);
-          setError(false);
+          setError(null);
         }
-      } catch {
-        if (!cancelled) setError(true);
+      } catch (e) {
+        if (!cancelled) setError(e instanceof Error ? e.message : String(e));
       }
     }
 
@@ -41,7 +41,7 @@ export default function Mermaid({ chart }: { chart: string }) {
   if (error) {
     return (
       <pre className="mermaid-error">
-        <code>{chart}</code>
+        <code>{error}{"\n\n"}{chart}</code>
       </pre>
     );
   }

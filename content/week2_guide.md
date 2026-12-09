@@ -24,7 +24,7 @@
 
 ### 1.3 Standardized Error Protocols (RFC 7807 Problem Details)
 * **The Flaw of Inconsistent Error Responses**: When API requests fail validation or throw unhandled exceptions, returning plain text messages, unformatted strings, or raw stack traces causes major integration issues:
-  * Single-Page Applications (React/Vue) and mobile clients cannot parse unstructured text to display field-specific validation highlights on form controls [1, 8].
+  * Single-page web apps and mobile clients cannot parse unstructured text to display field-specific validation highlights on form controls [1, 8].
   * Stack traces expose internal system file paths, framework versions, and database schemas to potential attackers [4, 8].
 * **The RFC 7807 Problem Details Standard**: RFC 7807 defines a standardized, machine-readable JSON object format for reporting HTTP API errors. A compliant error payload contains:
   * `type`: A URI reference identifying the specific error category [8].

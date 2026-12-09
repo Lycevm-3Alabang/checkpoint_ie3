@@ -54,7 +54,7 @@
 * **Why Scoped Lifetime Was Selected**:
   * *Reason*: `BookService` interacts with `LibraryDbContext`. Since `LibraryDbContext` is registered as `Scoped` (one instance per HTTP request), registering `IBookService` as `Scoped` prevents captive dependency bugs and ensures consistent database transactions per request.
 * **Why Explicit CORS Policies Were Configured**:
-  * *Reason*: Frontend single-page applications (e.g., React on `http://localhost:5173`) run on a different port than the Web API (`http://localhost:5000`). Explicitly granting CORS access prevents browser Same-Origin Policy blocks during local development and integration.
+  * *Reason*: Separate frontend applications (e.g., a web app on `http://localhost:5173`) run on a different port than the Web API (`http://localhost:5000`). Explicitly granting CORS access prevents browser Same-Origin Policy blocks during local development and integration.
 
 ---
 
@@ -237,7 +237,7 @@ builder.Services.AddScoped<IBookService, BookService>();
 // 3. Configure CORS Policy for Frontend Development
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowReactApp", policy =>
+    options.AddPolicy("AllowFrontendApp", policy =>
     {
         policy.WithOrigins("http://localhost:5173", "http://localhost:3000")
               .AllowAnyMethod()
@@ -258,7 +258,7 @@ if (app.Environment.IsDevelopment())
 }
 
 // Enable CORS Middleware BEFORE Authorization
-app.UseCors("AllowReactApp");
+app.UseCors("AllowFrontendApp");
 
 app.UseAuthorization();
 app.MapControllers();
@@ -297,9 +297,142 @@ app.Run();
    * *Fix*: Always register application services that consume database contexts as `Scoped` using `AddScoped()`.
 
 3. **CORS Error in Browser Console (`Blocked by CORS policy: No 'Access-Control-Allow-Origin' header`)**:
-   * *Cause*: Missing `app.UseCors("AllowReactApp")` in `Program.cs`, placing `UseCors` after `app.UseAuthorization()`, or URL mismatch (e.g., specifying `http://localhost:5173/` with a trailing slash in `WithOrigins`).
+   * *Cause*: Missing `app.UseCors("AllowFrontendApp")` in `Program.cs`, placing `UseCors` after `app.UseAuthorization()`, or URL mismatch (e.g., specifying `http://localhost:5173/` with a trailing slash in `WithOrigins`).
    * *Fix*: Place `app.UseCors()` before `app.UseAuthorization()` and ensure origin strings omit trailing slashes.
 
 4. **`401 Unauthorized` during Bearer Token Auth**:
    * *Cause*: Client forgot `Authorization: Bearer <token>` header, or token signature validation failed due to key mismatch.
    * *Fix*: Inspect token payload using `jwt.ms` and verify issuer/audience settings in configuration files.
+
+---
+
+## Visual Maps & Diagrams
+
+### Clean Architecture Boundaries
+
+```mermaid
+flowchart TB
+    Client[Clients] --> Api[ASP.NET Core API]
+    Api --> Controller[Thin Controllers]
+    Controller --> IService[IBookService]
+    IService --> Service[BookService]
+    Service --> DbContext[Scoped DbContext]
+    DbContext --> Db[(Database)]
+    Controller -. no direct .-> DbContext
+    Controller -. no business logic .-> Db
+    Service --> Domain[Domain Rules]
+```
+
+### Fat Controller vs. Service Layer
+
+```mermaid
+flowchart LR
+    subgraph Bad[Fat Controller]
+        B1[HTTP parsing]
+        B2[Validation]
+        B3[Business rules]
+        B4[Mapping]
+        B5[DbContext calls]
+        B6[Transaction handling]
+    end
+    subgraph Good[Thin Controller + Service]
+        G1[HTTP + status mapping in controller]
+        G2[Business workflow in service]
+        G3[Persistence in scoped data layer]
+    end
+    Bad -. refactor .-> Good
+```
+
+### Dependency Injection Lifetimes
+
+```mermaid
+flowchart TB
+    Container[DI Container]
+    Container --> Transient[Transient: new instance per resolve]
+    Container --> Scoped[Scoped: one instance per request]
+    Container --> Singleton[Singleton: one instance per app]
+    Transient --> Utility[Light stateless helpers]
+    Scoped --> DbContext[DbContext + per-request services]
+    Singleton --> Cache[Immutable cache + thread-safe config]
+```
+
+### Scoped Service per Request
+
+```mermaid
+sequenceDiagram
+    participant Request1
+    participant Request2
+    participant Container
+    participant ScopedService
+    Request1->>Container: resolve service
+    Container-->>Request1: scoped instance A
+    Request1->>ScopedService: use instance A
+    Request1->>Container: request ends and disposes A
+    Request2->>Container: resolve service
+    Container-->>Request2: scoped instance B
+```
+
+### Captive Dependency Anti-Pattern
+
+```mermaid
+flowchart TD
+    Singleton[Singleton service] -->|captures| Scoped[Scoped DbContext]
+    Scoped --> Problem[Long-lived DB connection + stale state + concurrency risks]
+    Fix[Register consumer as Scoped] --> Safe[Scoped service + Scoped DbContext]
+```
+
+### Middleware Pipeline + CORS Order
+
+```mermaid
+flowchart TD
+    Req[Incoming request] --> Routing[UseRouting]
+    Routing --> Cors[UseCors before auth]
+    Cors --> Authn[UseAuthentication]
+    Authn --> Authz[UseAuthorization]
+    Authz --> Endpoint[MapControllers / endpoints]
+    Endpoint --> Resp[Response]
+    Resp --> CorsOut[CORS headers added]
+    Resp --> Client[Client]
+```
+
+### CORS Preflight Sequence
+
+```mermaid
+sequenceDiagram
+    actor Browser
+    participant API
+    Browser->>API: OPTIONS /api/books + Origin + Access-Control-Request-Method
+    API-->>Browser: Access-Control-Allow-Origin + Methods + Headers
+    alt preflight allowed
+        Browser->>API: actual POST /api/books + JSON
+        API-->>Browser: response + CORS headers
+    else preflight blocked
+        Browser-->>Browser: block actual request + show CORS error
+    end
+```
+
+### Stateless JWT Authentication
+
+```mermaid
+flowchart TD
+    Login[Client obtains token] --> Token[JWT Header.Payload.Signature]
+    Token --> Send[Send Authorization Bearer token]
+    Send --> Api[API receives request]
+    Api --> Verify[Verify signature + issuer + audience + expiry]
+    Verify --> Claims[Read claims + roles]
+    Claims --> Authorize[Authorize endpoint + policy]
+    Authorize --> Controller[Controller action]
+    Server[No server-side session lookup for basic stateless auth]
+```
+
+### JWT Anatomy
+
+```mermaid
+flowchart LR
+    J[JWT] --> H[Header: alg + typ]
+    J --> P[Payload: claims + roles + exp]
+    J --> S[Signature: proof header + payload not tampered]
+    H --> B1[Base64Url]
+    P --> B2[Base64Url]
+    S --> B3[Base64Url + secret/public key]
+```

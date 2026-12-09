@@ -8,7 +8,7 @@
 ### 1.1 Core Architectural Concepts
 * **Server-Side Rendering (SSR) / Monolithic MVC**: In monolithic architectures (such as ASP.NET Core MVC), the backend server uses a template engine (e.g., Razor Engine) to execute backend logic and compile `.cshtml` view files directly on the server [1, 22]. The server returns fully rendered HTML, CSS, and JavaScript documents to the browser [1, 3, 4].
   * *Drawbacks*: Tightly couples database queries to visual rendering logic, increases server CPU and memory load due to view compilation, and cannot natively support non-browser clients like mobile apps [6, 22].
-* **Decoupled Client-Server Web API**: The backend acts strictly as a **stateless data provider**, returning raw structured data (primarily JSON or XML) over standard HTTP protocols [1, 3, 5, 22]. The user interface, client-side routing, and layout rendering are handled independently by client applications (Single-Page Applications like React/Vue, or native mobile apps) [1, 3, 5].
+* **Decoupled Client-Server Web API**: The backend acts strictly as a **stateless data provider**, returning raw structured data (primarily JSON or XML) over standard HTTP protocols [1, 3, 5, 22]. The user interface, client-side routing, and layout rendering are handled independently by client applications (single-page web apps, or native mobile apps) [1, 3, 5].
   * *Benefits*: Enables multi-client reusability from a single backend, reduces network bandwidth by avoiding markup overhead, and establishes a strict separation of concerns [6, 22].
 
 ### 1.2 Controller Abstractions & Annotations
@@ -41,11 +41,11 @@
 
 ### 2.1 Web API Architecture vs. Other Architectural Models
 
-| Architectural Attribute | Monolithic ASP.NET Core MVC (SSR) | Decoupled ASP.NET Core Web API + React | Serverless BaaS (React + Vercel + Supabase) |
+| Architectural Attribute | Monolithic ASP.NET Core MVC (SSR) | Decoupled ASP.NET Core Web API + Separate Frontend | Serverless BaaS (Separate Frontend + Vercel + Supabase) |
 | :--- | :--- | :--- | :--- |
 | **Topology** | Single 3-tier monolithic server [1, 4] | 3-tier decoupled client & API server [1, 5, 50] | 2-tier client-to-database BaaS [54, 55] |
 | **Data Format** | Rendered HTML/CSS [1, 3, 4] | Raw JSON/XML payloads [1, 3, 5] | Auto-generated REST (PostgREST) [54, 68] |
-| **Business Logic Location** | Compiled server-side Razor C# [1, 22] | Compiled C# Application Layer [51, 56] | Client TS, PL/pgSQL, Edge Functions [54, 56] |
+| **Business Logic Location** | Compiled server-side Razor C# [1, 22] | Compiled C# Application Layer [51, 56] | Client scripts, PL/pgSQL, Edge Functions [54, 56] |
 | **Security Enforcer** | Server Application Middleware [1, 23] | Server Application Middleware / Controllers [52, 57] | PostgreSQL Row Level Security (RLS) [55, 61] |
 | **Client Support** | Browser HTML clients only [6, 22] | Web SPAs, Mobile Apps, 3rd party APIs [6, 22] | Web SPAs, Mobile Apps [54] |
 | **Maintainability & Scale** | Difficult to decouple UI & DB [6, 22] | High compile-type safety & clean bounds [50, 77] | High velocity; risks schema lock-in [75, 76] |
@@ -654,11 +654,11 @@ public class Book
 
 ```mermaid
 flowchart LR
-    GET[GET read] --> URI1[/api/books/1] --> R1[200 OK + Book or 404]
-    POST[POST create] --> URI2[/api/books] --> R2[201 Created + Book + Location or 400]
-    PUT[PUT replace] --> URI3[/api/books/1] --> R3[200/204 or 400/404]
-    PATCH[PATCH partial] --> URI4[/api/books/1] --> R4[200/204 or 400/404]
-    DELETE[DELETE remove] --> URI5[/api/books/1] --> R5[204 or 404]
+    GET[GET read] --> URI1[URI /api/books/1] --> R1[200 OK + Book or 404]
+    POST[POST create] --> URI2[URI /api/books] --> R2[201 Created + Book + Location or 400]
+    PUT[PUT replace] --> URI3[URI /api/books/1] --> R3[200/204 or 400/404]
+    PATCH[PATCH partial] --> URI4[URI /api/books/1] --> R4[200/204 or 400/404]
+    DELETE[DELETE remove] --> URI5[URI /api/books/1] --> R5[204 or 404]
 ```
 
 ---

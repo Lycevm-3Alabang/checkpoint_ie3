@@ -381,3 +381,149 @@ Content-Type: application/json
 5. **`SqliteException: SQLite Error 1: 'no such table: Books'`**:
    * *Cause*: The database file was created before running migrations or `dotnet ef database update` was skipped [6, 15].
    * *Fix*: Execute `dotnet ef database update` to apply missing migration DDL statements to the database [6, 15].
+
+---
+
+## Visual Maps & Diagrams
+
+### Persistence Architecture
+
+```mermaid
+flowchart TB
+    Client[Clients] --> Api[ASP.NET Core API]
+    Api --> Controller[Controllers]
+    Controller --> Service[Application Services]
+    Service --> DbContext[EF Core DbContext]
+    DbContext --> Provider[Database Provider: SQLite / PostgreSQL / SQL Server]
+    Provider --> Db[(Relational Database)]
+    DbContext --> BookEntity[BookEntity]
+    BookEntity --> BooksTable[Books table]
+```
+
+### ORM Object-Relational Mapping
+
+```mermaid
+flowchart LR
+    Oop[C# objects + references] <--> Orm[ORM translation]
+    Orm <--> Rel[Tables + columns + keys]
+    Class[BookEntity class] --> Table[Books table]
+    Property[Id / Title / Author] --> Column[Columns]
+    Reference[Navigation properties] --> Fk[Foreign keys + joins]
+```
+
+### ERD: Books + Tags + Audit
+
+```mermaid
+erDiagram
+    BOOK ||--o{ BOOK_TAG : has
+    BOOK_TAG }o--|| TAG : labels
+    BOOK ||--o| BOOK_AUDIT : logs
+    BOOK {
+        int id
+        string title
+        string author
+        bool isAvailable
+        int yearPublished
+    }
+    TAG {
+        int id
+        string name
+    }
+    BOOK_TAG {
+        int bookId
+        int tagId
+    }
+    BOOK_AUDIT {
+        int id
+        int bookId
+        string action
+        string createdAt
+    }
+```
+
+### Code-First Migration Flow
+
+```mermaid
+sequenceDiagram
+    actor Dev as Developer
+    participant CLI as dotnet ef CLI
+    participant Snapshot as Model Snapshot
+    participant Migration as C# Migration
+    participant Db as Database
+
+    Dev->>CLI: edit C# model
+    Dev->>CLI: dotnet ef migrations add ChangeName
+    CLI->>Snapshot: read previous snapshot
+    CLI->>Migration: generate Up / Down
+    CLI->>Snapshot: update snapshot
+    Dev->>CLI: dotnet ef database update
+    CLI->>Db: apply pending SQL DDL / DML
+    CLI-->>Dev: migration applied
+```
+
+### Async Request Flow
+
+```mermaid
+sequenceDiagram
+    actor Client
+    participant API as ASP.NET Core API
+    participant Controller as BooksController
+    participant DbContext as LibraryDbContext
+    participant Db as SQLite DB
+
+    Client->>API: GET /api/books
+    API->>Controller: invoke async action
+    Controller->>DbContext: await query
+    Note over Controller,DbContext: worker thread released while awaiting I/O
+    DbContext->>Db: async query
+    Db-->>DbContext: rows
+    DbContext-->>Controller: BookEntity list
+    Controller-->>API: BookResponseDto list
+    API-->>Client: 200 OK JSON
+```
+
+### Async `CREATE` Flow
+
+```mermaid
+sequenceDiagram
+    actor Client
+    participant Controller
+    participant DbContext
+    participant Db
+    Client->>Controller: POST CreateBookRequest
+    Controller->>DbContext: Books.Add(entity)
+    Note over DbContext: change tracker marks Added
+    Controller->>DbContext: await SaveChangesAsync()
+    DbContext->>Db: INSERT
+    Db-->>DbContext: generated id
+    DbContext-->>Controller: saved
+    Controller-->>Client: 201 Created + BookResponseDto
+```
+
+### N+1 Query Problem vs. `Include` / Projection
+
+```mermaid
+flowchart TD
+    subgraph Bad[N+1]
+        B1[1 query: fetch N books]
+        B2[1 query per book: fetch related author/tags]
+        B3[N + 1 total roundtrips]
+    end
+    subgraph Good[Eager loading / projection]
+        G1[1 query with JOIN or SELECT projection]
+        G2[All needed fields returned]
+        G3[1 total roundtrip]
+    end
+    Bad -. avoid .-> Good
+```
+
+### `AsNoTracking` for Read-Only Queries
+
+```mermaid
+flowchart LR
+    Query[Read-only GET query] --> A[Default tracking: attach + track changes]
+    Query --> B[AsNoTracking: no change tracker]
+    B --> Benefit[Less memory + faster reads]
+    A --> Save[Can later SaveChanges updates]
+    B -. not for .-> Save
+```
