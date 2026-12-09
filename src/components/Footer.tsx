@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { Candy } from "lucide-react";
+import { TreePine } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-800/60 mt-24">
+    <footer className="border-t border-green-100 mt-24 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-8 h-8 rounded-lg bg-green-800 flex items-center justify-center">
-                <Candy className="w-4 h-4 text-white" />
+                <TreePine className="w-4 h-4 text-white" />
               </div>
               <span className="text-base font-bold gradient-text">API Explainer</span>
             </div>
@@ -21,16 +21,13 @@ export default function Footer() {
 
           {/* Weeks */}
           <div>
-            <h4 className="text-sm font-semibold text-slate-300 mb-3 uppercase tracking-wider">
+            <h4 className="text-sm font-semibold text-slate-700 mb-3 uppercase tracking-wider">
               Explore Weeks
             </h4>
             <ul className="space-y-2">
               {["week1", "week2", "week3", "week4"].map((w) => (
                 <li key={w}>
-                  <Link
-                    href={`/${w}`}
-                    className="text-sm text-slate-500 hover:text-indigo-400 transition-colors"
-                  >
+                  <Link href={`/${w}`} className="text-sm text-slate-500 hover:text-green-800 transition-colors">
                     Week {w.replace("week", "")} — Guide
                   </Link>
                 </li>
@@ -40,7 +37,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-sm font-semibold text-slate-300 mb-3 uppercase tracking-wider">
+            <h4 className="text-sm font-semibold text-slate-700 mb-3 uppercase tracking-wider">
               Resources
             </h4>
             <ul className="space-y-2">
@@ -55,7 +52,7 @@ export default function Footer() {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-slate-500 hover:text-cyan-400 transition-colors"
+                    className="text-sm text-slate-500 hover:text-green-800 transition-colors"
                   >
                     {label} →
                   </a>
@@ -65,7 +62,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-slate-800/60 mt-8 pt-8 text-center text-xs text-slate-600">
+        <div className="border-t border-green-100 mt-8 pt-8 text-center text-xs text-slate-600">
           Built for students &amp; novice developers · All concepts explained with visuals
         </div>
       </div>

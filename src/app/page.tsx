@@ -5,11 +5,10 @@ import {
   Database,
   ShieldCheck,
   ArrowRight,
-  CandyCane,
+  TreePine,
   Gift,
   Snowflake,
   Star,
-  TreePine,
 } from "lucide-react";
 import Mermaid from "@/components/Mermaid";
 
@@ -55,15 +54,15 @@ const weeks = [
 export default function HomePage() {
   return (
     <div className="fade-in">
-      <section className="relative overflow-hidden rounded-3xl border border-green-100 bg-white p-6 sm:p-10 mb-10">
+      <section className="relative overflow-hidden rounded-3xl border border-white/30 bg-white p-6 sm:p-10 mb-10 christmas-red-white">
         <div className="candy-cane-stripe mb-6" aria-hidden="true" />
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-semibold text-green-700 mb-5">
-              <CandyCane className="w-4 h-4" /> Candy cane visual wiki · markdown-sourced
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold text-white mb-5">
+              <TreePine className="w-4 h-4" /> Christmas visual wiki · markdown-sourced
             </div>
             <h1 className="text-4xl sm:text-6xl font-extrabold leading-tight mb-5 gradient-text">
-              <TreePine className="w-10 h-10 inline mr-2 text-green-700" /> API Lessons, Mapped.
+              <TreePine className="w-10 h-10 inline mr-2 text-white" /> API Lessons, Mapped.
             </h1>
             <p className="text-lg text-slate-600 leading-relaxed max-w-2xl">
               A beginner-friendly ASP.NET Core reviewer. Read the <strong>`.md`</strong> guides; use diagrams to see concepts, flows, comparisons, and mappings.
@@ -71,13 +70,13 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3 mt-8">
               <Link
                 href="/week1"
-                className="inline-flex items-center gap-2 rounded-xl bg-green-700 px-5 py-3 text-sm font-semibold text-white hover:bg-green-600 transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-red-700 hover:bg-red-50 transition-colors"
               >
                 Start Week 1 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/week1/visuals"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
               >
                 See diagrams <Snowflake className="w-4 h-4" />
               </Link>
