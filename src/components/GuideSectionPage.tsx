@@ -26,12 +26,12 @@ export default function GuideSectionPage({
   return (
     <div className="fade-in">
       {/* Breadcrumb */}
-      <nav className="text-sm text-slate-500 mb-6 flex items-center gap-2">
-        <Link href="/" className="hover:text-indigo-400">Home</Link>
+      <nav className="text-sm text-slate-600 mb-6 flex items-center gap-2">
+        <Link href="/" className="hover:text-red-700">Home</Link>
         <span>/</span>
-        <Link href={basePath} className="hover:text-indigo-400">Week {weekNumber}</Link>
+        <Link href={basePath} className="hover:text-red-700">Week {weekNumber}</Link>
         <span>/</span>
-        <span className="text-slate-300">{current.title}</span>
+        <span className="text-slate-700">{current.title}</span>
       </nav>
 
       {/* Section header */}
@@ -39,8 +39,8 @@ export default function GuideSectionPage({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
             {current.kicker && <div className="wiki-kicker mb-3 inline-block"><Bell className="w-3 h-3 inline mr-1" />{current.kicker}</div>}
-            <h1 className="text-3xl font-extrabold text-slate-100 leading-tight">{current.title}</h1>
-            <p className="text-slate-400 mt-3 leading-relaxed">{current.description}</p>
+            <h1 className="text-3xl font-extrabold leading-tight">{current.title}</h1>
+            <p className="mt-3 leading-relaxed">{current.description}</p>
           </div>
           <Link href={`${basePath}/visuals`} className="rounded-lg border border-green-300 bg-green-50 px-3 py-2 text-sm font-semibold text-green-700 hover:bg-green-100">
             <Sparkles className="w-4 h-4 inline mr-1" /> Visual maps
@@ -57,7 +57,7 @@ export default function GuideSectionPage({
             className={`rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors ${
               s.slug === current.slug
                 ? "border-green-300 bg-green-50 text-green-700"
-                : "border-slate-200 text-slate-500 hover:text-green-700 hover:bg-green-50"
+                : "border-slate-200 text-slate-600 hover:text-green-700 hover:bg-green-50"
             }`}
           >
             <Bell className="w-3 h-3 inline mr-1" />
@@ -88,7 +88,7 @@ export default function GuideSectionPage({
       </section>
 
       <div className="mt-8 text-center">
-        <Link href={basePath} className="text-sm text-slate-500 hover:text-indigo-400">← Back to Week {weekNumber} overview</Link>
+        <Link href={basePath} className="text-sm text-slate-600 hover:text-red-700">← Back to Week {weekNumber} overview</Link>
       </div>
     </div>
   );

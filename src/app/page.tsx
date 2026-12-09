@@ -54,7 +54,7 @@ const weeks = [
 export default function HomePage() {
   return (
     <div className="fade-in">
-      <section className="relative overflow-hidden rounded-3xl border border-white/30 bg-white p-6 sm:p-10 mb-10 christmas-red-white">
+      <section className="relative overflow-hidden rounded-3xl border border-white/30 p-6 sm:p-10 mb-10 christmas-red-white">
         <div className="candy-cane-stripe mb-6" aria-hidden="true" />
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 items-center">
           <div>
@@ -64,7 +64,7 @@ export default function HomePage() {
             <h1 className="text-4xl sm:text-6xl font-extrabold leading-tight mb-5 gradient-text">
               <TreePine className="w-10 h-10 inline mr-2 text-white" /> API Lessons, Mapped.
             </h1>
-            <p className="text-lg text-slate-600 leading-relaxed max-w-2xl">
+            <p className="text-lg leading-relaxed max-w-2xl">
               A beginner-friendly ASP.NET Core reviewer. Read the <strong>`.md`</strong> guides; use diagrams to see concepts, flows, comparisons, and mappings.
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
@@ -125,7 +125,7 @@ export default function HomePage() {
                 <p>{week.description}</p>
                 <div className="flex flex-wrap gap-2 mt-4">
                   {week.tags.map((tag) => (
-                    <span key={tag} className="rounded-md bg-slate-100 px-2 py-1 text-[11px] text-slate-500 border border-slate-200">
+                    <span key={tag} className="rounded-md bg-white px-2 py-1 text-[11px] text-green-800 border border-green-100">
                       {tag}
                     </span>
                   ))}

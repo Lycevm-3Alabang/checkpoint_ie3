@@ -21,19 +21,24 @@ export default function WeekWiki({
   return (
     <div className="fade-in">
       <section className="relative overflow-hidden rounded-3xl border border-green-100 bg-white p-6 sm:p-10 mb-10">
-        <div className="absolute inset-0 -z-10 bg-none" />
         <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300 mb-5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700 mb-5">
               Week {weekNumber} · Christmas reviewer
             </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight mb-4 gradient-text">{title}</h1>
-            <p className="text-slate-400 text-lg leading-relaxed max-w-2xl">{subtitle}</p>
+            <p className="text-lg leading-relaxed max-w-2xl">{subtitle}</p>
             <div className="flex flex-wrap gap-3 mt-8">
-              <Link href={`${basePath}/${sections[0].slug}`} className="rounded-xl bg-green-800 px-5 py-3 text-sm font-semibold text-white hover:bg-green-700 transition-colors">
+              <Link
+                href={`${basePath}/${sections[0].slug}`}
+                className="rounded-xl bg-green-800 px-5 py-3 text-sm font-semibold text-white hover:bg-green-700 transition-colors"
+              >
                 Start reading →
               </Link>
-              <Link href={`${basePath}/visuals`} className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+              <Link
+                href={`${basePath}/visuals`}
+                className="rounded-xl border border-green-300 px-5 py-3 text-sm font-semibold text-green-800 hover:bg-green-50 transition-colors"
+              >
                 See diagrams
               </Link>
             </div>
@@ -47,10 +52,10 @@ export default function WeekWiki({
       <section>
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-2xl font-bold text-slate-100">Explore sections</h2>
-            <p className="text-sm text-slate-500 mt-1">Each page renders one markdown section. Content isn’t hardcoded in React.</p>
+            <h2 className="text-2xl font-bold">Explore sections</h2>
+            <p className="text-sm text-slate-600 mt-1">Each page renders one markdown section. Content isn’t hardcoded in React.</p>
           </div>
-          <span className="text-xs rounded-full border border-slate-700 px-3 py-1 text-slate-400">{sections.length} pages</span>
+          <span className="wiki-kicker">{sections.length} pages</span>
         </div>
 
         <div className="wiki-grid">
@@ -58,13 +63,13 @@ export default function WeekWiki({
             <Link key={section.slug} href={`${basePath}/${section.slug}`} className="wiki-card card-hover">
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div className={`wiki-icon wiki-accent-${section.accent ?? "indigo"}`}>
-  {section.slug === "visuals" ? <Bell className="w-4 h-4" /> : index + 1}
-</div>
+                  {section.slug === "visuals" ? <Bell className="w-4 h-4" /> : index + 1}
+                </div>
                 {section.kicker && <span className="wiki-kicker">{section.kicker}</span>}
               </div>
               <h3>{section.title}</h3>
               <p>{section.description}</p>
-              <div className="mt-4 text-sm font-semibold text-indigo-400">Open page →</div>
+              <div className="mt-4 text-sm font-semibold text-red-700">Open page →</div>
             </Link>
           ))}
         </div>

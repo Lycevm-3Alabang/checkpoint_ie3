@@ -2,421 +2,124 @@
 
 @layer base {
   :root {
-    --color-brand: #6366f1;
-    --color-brand-light: #818cf8;
-    --color-brand-dark: #4f46e5;
-    --color-surface: #1e293b;
-    --color-surface-light: #334155;
-    --color-accent-emerald: #10b981;
-    --color-accent-amber: #f59e0b;
-    --color-accent-rose: #f43f5e;
-    --color-accent-cyan: #06b6d4;
-    --color-accent-violet: #8b5cf6;
+    /* User-specified Candy Cane-themed Santa palette */
+    --xmas-red: #c41e24;      /* Candy Red */
+    --xmas-white: #f5f3ee;    /* Snow White */
+    --xmas-crimson: #8a1217;  /* Deep Crimson */
+    --xmas-green: #273a27;    /* Pine Green */
+    --xmas-gold: #f5c469;     /* Warm Gold */
+    --xmas-paper: #d8cfc2;    /* Warm Cream */
+    --xmas-brown: #4a3327;    /* Espresso Brown */
+
+    --page: var(--xmas-paper);
+    --surface: var(--xmas-white);
+    --surface-soft: #fbf8f1;
+    --ink: var(--xmas-brown);
+    --muted: #6b5b4f;
+    --line: #ddd2c3;
+    --line-strong: #c9b8a4;
+    --accent: var(--xmas-red);
+    --accent-hover: var(--xmas-crimson);
+    --green: var(--xmas-green);
+    --gold: var(--xmas-gold);
+    --radius: 18px;
+
+    --color-brand: var(--xmas-red);
+    --color-brand-light: var(--xmas-red);
+    --color-brand-dark: var(--xmas-crimson);
+    --color-surface: var(--surface);
+    --color-surface-light: var(--surface-soft);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--page);
+    color: var(--ink);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.65;
   }
 
   h1, h2, h3, h4 {
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    color: var(--xmas-green);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
-  
-  code, pre {
-    font-family: var(--font-mono);
+
+  h1 { color: var(--xmas-red); }
+
+  a { color: var(--xmas-red); }
+
+  a:hover { color: var(--xmas-crimson); }
+
+  ::selection { background-color: var(--xmas-gold); color: var(--xmas-brown); }
+
+  code, pre, kbd, samp {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  button, input, textarea, select { font: inherit; }
+
+  :focus-visible {
+    outline: 3px solid var(--xmas-gold);
+    outline-offset: 3px;
   }
 
   /* Scrollbar */
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: #0f172a; }
-  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
-  ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background-color: var(--xmas-paper); }
+  ::-webkit-scrollbar-thumb { background-color: #b9a693; border-radius: 999px; border: 2px solid var(--xmas-paper); }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--xmas-brown); }
+}
 
-  /* Gradient text */
+@layer components {
+  /* Utilities preserved for existing pages */
   .gradient-text {
-    background: linear-gradient(135deg, #818cf8, #06b6d4);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: var(--xmas-red) !important;
   }
 
-  /* Code block styling */
-  pre[class*="hljs"] {
-    border-radius: 12px;
-    padding: 1rem 1.25rem;
-    overflow-x: auto;
-    font-size: 0.875rem;
-    line-height: 1.6;
-  }
-
-  /* Card hover */
-  .card-hover {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .card-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(99, 102, 241, 0.15);
-  }
-
-  /* Animated underline for links */
-  .nav-link {
-    position: relative;
-  }
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #6366f1, #06b6d4);
-    transition: width 0.3s ease;
-  }
-  .nav-link:hover::after {
-    width: 100%;
-  }
-
-  /* Smooth section transitions */
-  .fade-in {
-    animation: fadeIn 0.6s ease-out;
-  }
+  .fade-in { animation: fadeIn 0.45s ease-out; }
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
+    from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Diagram container */
-  .diagram-container {
-    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-    border: 1px solid #334155;
-    border-radius: 16px;
-    padding: 2rem;
-  }
+  .card-hover { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .card-hover:hover { transform: translateY(-3px); border-color: var(--xmas-red); box-shadow: 0 14px 34px rgba(74,51,39,.12); }
 
-  /* Step number badge */
-  .step-badge {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-    font-weight: 700;
-    font-size: 1.25rem;
-    flex-shrink: 0;
-  }
-
-  /* Glow effect */
-  .glow-indigo {
-    box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
-  }
-
-  /* Mermaid dark theme overrides */
-  :root .mermaid {
-    color: #e2e8f0;
-  }
-}
-
-@layer components {
-  .wiki-grid {
-    display: grid;
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-    gap: 1rem;
-  }
-  @media (min-width: 768px) { .wiki-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1100px) { .wiki-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
-  .wiki-card {
-    display: block;
-    border: 1px solid rgba(51, 65, 85, 0.7);
-    background: linear-gradient(145deg, rgba(30,41,59,0.45), rgba(15,23,42,0.5));
-    border-radius: 1rem;
-    padding: 1.25rem;
-    color: inherit;
-    min-height: 180px;
-  }
-  .wiki-card h3 { color: #f8fafc; font-size: 1.05rem; margin-bottom: .5rem; }
-  .wiki-card p { color: #94a3b8; font-size: .875rem; line-height: 1.55; }
-  .wiki-card:hover { border-color: rgba(99,102,241,0.5); }
-
-  .wiki-kicker {
-    display: inline-block;
-    text-transform: uppercase;
-    letter-spacing: .12em;
-    font-size: .65rem;
-    font-weight: 700;
-    color: #818cf8;
-    border: 1px solid rgba(129,140,248,.25);
-    background: rgba(99,102,241,.08);
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: .65rem;
+    right: .65rem;
+    bottom: .3rem;
+    height: 2px;
     border-radius: 999px;
-    padding: .2rem .55rem;
+    background-color: var(--xmas-red);
+    opacity: 0;
+    transition: opacity .18s ease;
   }
+  .nav-link:hover::after { opacity: .55; }
+  .nav-link[class*="bg-green-50"]::after,
+  .nav-link[class*="bg-red-50"]::after { opacity: 1; }
 
-  .wiki-icon {
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: .8rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    color: white;
-    flex-shrink: 0;
-  }
-  .wiki-accent-indigo { background: linear-gradient(135deg,#6366f1,#4f46e5); }
-  .wiki-accent-cyan { background: linear-gradient(135deg,#06b6d4,#0284c7); }
-  .wiki-accent-emerald { background: linear-gradient(135deg,#10b981,#059669); }
-  .wiki-accent-amber { background: linear-gradient(135deg,#f59e0b,#d97706); }
-  .wiki-accent-rose { background: linear-gradient(135deg,#f43f5e,#e11d48); }
-  .wiki-accent-violet { background: linear-gradient(135deg,#8b5cf6,#7c3aed); }
-
-  /* Markdown article */
-  .markdown-body {
-    max-width: 900px;
-    margin: 0 auto;
-    color: #cbd5e1;
-    line-height: 1.75;
-    font-size: .98rem;
-  }
-  .markdown-body > :first-child { margin-top: 0; }
-  .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
-    color: #f8fafc;
-    scroll-margin-top: 6rem;
-  }
-  .markdown-body h1 { font-size: 2rem; margin: 1.5rem 0 1rem; }
-  .markdown-body h2 {
-    font-size: 1.45rem;
-    margin: 2.5rem 0 1rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(51,65,85,.7);
-  }
-  .markdown-body h2:first-child { padding-top: 0; border-top: 0; margin-top: 0; }
-  .markdown-body h3 { font-size: 1.15rem; margin: 1.75rem 0 .75rem; color: #e2e8f0; }
-  .markdown-body h4 { font-size: 1rem; margin: 1.25rem 0 .5rem; color: #e2e8f0; }
-  .markdown-body p { margin: .75rem 0 1rem; }
-  .markdown-body ul, .markdown-body ol { margin: .75rem 0 1.25rem; padding-left: 1.4rem; }
-  .markdown-body ul { list-style: disc; }
-  .markdown-body ol { list-style: decimal; }
-  .markdown-body li { margin: .35rem 0; padding-left: .2rem; }
-  .markdown-body li::marker { color: #818cf8; }
-  .markdown-body strong { color: #f8fafc; }
-  .markdown-body em { color: #cbd5e1; }
-  .markdown-body a { color: #818cf8; text-decoration: underline; text-underline-offset: 3px; }
-  .markdown-body blockquote {
-    border-left: 3px solid #6366f1;
-    background: rgba(99,102,241,.08);
-    border-radius: .5rem;
-    margin: 1.25rem 0;
-    padding: .75rem 1rem;
-    color: #cbd5e1;
-  }
-  .markdown-body hr { border: 0; border-top: 1px solid rgba(51,65,85,.7); margin: 2rem 0; }
-
-  .inline-code {
-    background: rgba(30,41,59,.9);
-    color: #a5b4fc;
-    border: 1px solid rgba(51,65,85,.7);
-    border-radius: .35rem;
-    padding: .12rem .35rem;
-    font-size: .86em;
-  }
-
-  .markdown-body pre {
-    background: #0d1117;
-    border: 1px solid rgba(51,65,85,.8);
-    border-radius: .85rem;
-    padding: 1rem 1.1rem;
-    overflow-x: auto;
-    margin: 1rem 0 1.5rem;
-  }
-  .markdown-body pre code { color: #e5e7eb; background: transparent; padding: 0; border: 0; }
-
-  .markdown-body table {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    border-collapse: collapse;
-    border: 1px solid rgba(51,65,85,.8);
-    border-radius: .85rem;
-    margin: 1.25rem 0 1.75rem;
-    font-size: .875rem;
-  }
-  .markdown-body thead { background: rgba(30,41,59,.85); }
-  .markdown-body th {
-    text-align: left;
-    color: #f8fafc;
-    font-weight: 700;
-    padding: .75rem .85rem;
-    border-bottom: 1px solid rgba(51,65,85,.9);
-    white-space: nowrap;
-  }
-  .markdown-body td { padding: .75rem .85rem; border-top: 1px solid rgba(51,65,85,.55); vertical-align: top; }
-  .markdown-body tbody tr:nth-child(even) { background: rgba(15,23,42,.45); }
-  .markdown-body td code, .markdown-body th code { white-space: nowrap; }
-
-  /* Mermaid diagrams */
-  .mermaid-diagram {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    overflow-x: auto;
-    background: linear-gradient(145deg, rgba(15,23,42,.9), rgba(30,41,59,.7));
-    border: 1px solid rgba(51,65,85,.8);
-    border-radius: 1rem;
-    padding: 1.25rem;
-    margin: 1.25rem 0 1.75rem;
-    min-height: 120px;
-  }
-  .mermaid-diagram svg { max-width: 100%; height: auto; }
-  .mermaid-error {
-    border: 1px dashed rgba(244,63,94,.5);
-    border-radius: .75rem;
-    padding: 1rem;
-    background: rgba(244,63,94,.08);
-    color: #fda4af;
-    white-space: pre-wrap;
-    margin: 1rem 0;
-  }
-}
-
-@layer components {
-  /* Christmas theme */
-  body.christmas-theme {
-    background-color: #061a13;
-    background-image:
-      radial-gradient(circle at 8% 0%, rgba(220,38,38,.20), transparent 30%),
-      radial-gradient(circle at 92% 8%, rgba(212,175,55,.14), transparent 32%),
-      radial-gradient(circle at 50% 100%, rgba(16,185,129,.16), transparent 35%),
-      linear-gradient(180deg, #061a13 0%, #03100c 55%, #071b14 100%);
-    color: #fff7ed;
-  }
-
-  .christmas-ribbon {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: .65rem;
-    margin: .5rem auto 0;
-    max-width: 1100px;
-    padding: .45rem .9rem;
-    border: 1px solid rgba(212,175,55,.35);
-    border-radius: 999px;
-    background: linear-gradient(90deg, rgba(127,29,29,.85), rgba(20,83,45,.85), rgba(127,29,29,.85));
-    color: #fff7ed;
-    font-size: .72rem;
-    font-weight: 700;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    box-shadow: 0 10px 30px rgba(0,0,0,.25);
-  }
-
-  .christmas-theme nav,
-  .christmas-theme footer {
-    border-color: rgba(212,175,55,.25);
-    background-color: rgba(3,16,12,.82);
-  }
-  .christmas-theme nav { background-image: radial-gradient(circle at top, rgba(220,38,38,.08), transparent 50%); }
-
-  .christmas-theme .gradient-text {
-    background: linear-gradient(135deg, #f4c95d 0%, #fecaca 45%, #6ee7b7 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .christmas-theme .nav-link::after {
-    background: linear-gradient(90deg, #dc2626, #d4af37, #10b981);
-  }
-
-  .christmas-theme .card-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 45px rgba(212,175,55,.18), 0 10px 30px rgba(220,38,38,.12);
-  }
-
-  .christmas-theme .diagram-container {
-    background:
-      radial-gradient(circle at top right, rgba(212,175,55,.08), transparent 30%),
-      linear-gradient(145deg, rgba(15,45,35,.95), rgba(3,16,12,.96));
-    border: 1px solid rgba(212,175,55,.30);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 12px 35px rgba(0,0,0,.25);
-  }
-
-  .christmas-theme .wiki-grid { gap: 1rem; }
-
-  .christmas-theme .wiki-card {
-    border: 1px solid rgba(212,175,55,.25);
-    background:
-      radial-gradient(circle at top right, rgba(220,38,38,.10), transparent 35%),
-      linear-gradient(145deg, rgba(15,45,35,.72), rgba(3,16,12,.86));
-    color: inherit;
-  }
-  .christmas-theme .wiki-card:hover { border-color: rgba(212,175,55,.55); }
-  .christmas-theme .wiki-card h3 { color: #fff7ed; }
-  .christmas-theme .wiki-card p { color: #d1fae5; }
-  .christmas-theme .wiki-kicker {
-    color: #f4c95d;
-    border-color: rgba(212,175,55,.35);
-    background: rgba(212,175,55,.10);
-  }
-
-  .christmas-theme .wiki-accent-indigo { background: linear-gradient(135deg,#dc2626,#7f1d1d); }
-  .christmas-theme .wiki-accent-cyan { background: linear-gradient(135deg,#10b981,#d4af37); }
-  .christmas-theme .wiki-accent-emerald { background: linear-gradient(135deg,#15803d,#10b981); }
-  .christmas-theme .wiki-accent-amber { background: linear-gradient(135deg,#d4af37,#dc2626); }
-  .christmas-theme .wiki-accent-rose { background: linear-gradient(135deg,#dc2626,#991b1b); }
-  .christmas-theme .wiki-accent-violet { background: linear-gradient(135deg,#166534,#d4af37); }
-
-  .christmas-theme .markdown-body { color: #fff7ed; }
-  .christmas-theme .markdown-body h1,
-  .christmas-theme .markdown-body h2,
-  .christmas-theme .markdown-body h3,
-  .christmas-theme .markdown-body h4 { color: #fff7ed; }
-  .christmas-theme .markdown-body h1::before { content: '🎄'; margin-right: .5rem; }
-  .christmas-theme .markdown-body h2::before { content: '❄'; margin-right: .45rem; color: #f4c95d; }
-  .christmas-theme .markdown-body h1 { border-color: rgba(212,175,55,.3); }
-  .christmas-theme .markdown-body h2 { border-color: rgba(212,175,55,.30); }
-  .christmas-theme .markdown-body h3 { color: #f4c95d; }
-  .christmas-theme .markdown-body strong { color: #fff7ed; }
-  .christmas-theme .markdown-body a { color: #f4c95d; }
-  .christmas-theme .markdown-body li::marker { color: #f4c95d; }
-  .christmas-theme .markdown-body blockquote {
-    border-left-color: #dc2626;
-    background: rgba(220,38,38,.08);
-    color: #fff7ed;
-  }
-  .christmas-theme .inline-code {
-    background: rgba(15,45,35,.95);
-    color: #f4c95d;
-    border-color: rgba(212,175,55,.35);
-  }
-  .christmas-theme .markdown-body pre {
-    background: #03100c;
-    border-color: rgba(212,175,55,.30);
-  }
-  .christmas-theme .markdown-body table {
-    border-color: rgba(212,175,55,.35);
-  }
-  .christmas-theme .markdown-body thead { background: rgba(20,83,45,.55); }
-  .christmas-theme .markdown-body th { border-color: rgba(212,175,55,.35); color: #fff7ed; }
-  .christmas-theme .markdown-body td { border-color: rgba(212,175,55,.22); }
-  .christmas-theme .markdown-body tbody tr:nth-child(even) { background: rgba(15,45,35,.45); }
-
-  .christmas-theme .mermaid-diagram {
-    background:
-      radial-gradient(circle at top left, rgba(220,38,38,.08), transparent 30%),
-      linear-gradient(145deg, rgba(15,45,35,.9), rgba(3,16,12,.95));
-    border-color: rgba(212,175,55,.35);
-  }
-
-  /* Snowfall */
-  .snowfall { z-index: -5; }
+  /* Snowfall + Christmas */
+  .snowfall { z-index: -5; pointer-events: none; }
   .snowflake {
     position: absolute;
     top: -1.5rem;
-    color: #ffffff;
-    text-shadow: 0 0 8px rgba(255,255,255,.65);
+    color: var(--xmas-green);
+    text-shadow: none;
     animation-name: snowfall;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
@@ -425,269 +128,6 @@
   @keyframes snowfall {
     0% { transform: translate3d(0, -5vh, 0); }
     100% { transform: translate3d(0, 110vh, 0); }
-  }
-
-  /* Seasonal visual accents */
-  .christmas-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    border: 1px solid rgba(212,175,55,.3);
-    border-radius: 999px;
-    background: rgba(212,175,55,.08);
-    color: #f4c95d;
-    padding: .25rem .65rem;
-    font-size: .75rem;
-    font-weight: 700;
-  }
-}
-
-@layer components {
-  /* Flat Candy Cane overrides: no gradient text / gradient buttons / gradient cards */
-  .candy-cane-theme {
-    background-image: none !important;
-    background-color: #0f172a;
-  }
-
-  .candy-cane-theme .gradient-text {
-    background: none !important;
-    background-image: none !important;
-    -webkit-background-clip: border-box !important;
-    background-clip: border-box !important;
-    -webkit-text-fill-color: currentColor !important;
-    color: #dc2626;
-  }
-
-  .candy-cane-theme .nav-link::after { background: #dc2626 !important; }
-
-  .candy-cane-theme .christmas-ribbon {
-    background-color: #fff7ed !important;
-    background-image: none !important;
-    color: #b91c1c !important;
-    border: 1px solid rgba(220,38,38,.45) !important;
-  }
-
-  .candy-cane-theme .diagram-container {
-    background: #0f172a !important;
-    border: 1px solid rgba(220,38,38,.45) !important;
-    box-shadow: none !important;
-  }
-
-  .candy-cane-theme .wiki-card {
-    background: #0f2d23 !important;
-    border: 1px solid rgba(220,38,38,.35) !important;
-  }
-  .candy-cane-theme .wiki-card:hover { border-color: #dc2626 !important; }
-  .candy-cane-theme .wiki-card h3 { color: #fff7ed; }
-  .candy-cane-theme .wiki-card p { color: #d1fae5; }
-
-  .candy-cane-theme .wiki-kicker {
-    background: transparent !important;
-    color: #fca5a5 !important;
-    border-color: rgba(220,38,38,.35) !important;
-  }
-
-  .candy-cane-theme .wiki-icon,
-  .candy-cane-theme .wiki-accent-indigo,
-  .candy-cane-theme .wiki-accent-cyan,
-  .candy-cane-theme .wiki-accent-emerald,
-  .candy-cane-theme .wiki-accent-amber,
-  .candy-cane-theme .wiki-accent-rose,
-  .candy-cane-theme .wiki-accent-violet {
-    background: #dc2626 !important;
-    background-image: none !important;
-    color: #fff7ed !important;
-  }
-
-  .candy-cane-theme .wiki-accent-cyan,
-  .candy-cane-theme .wiki-accent-emerald { background-color: #15803d !important; }
-  .candy-cane-theme .wiki-accent-amber { background-color: #d4af37 !important; color: #111827 !important; }
-
-  .candy-cane-theme .card-hover:hover { box-shadow: none !important; }
-
-  .candy-cane-theme .markdown-body h1::before { content: '🍬'; }
-  .candy-cane-theme .markdown-body h2::before { content: '❄'; color: #dc2626; }
-  .candy-cane-theme .markdown-body a { color: #fca5a5; }
-  .candy-cane-theme .markdown-body h3 { color: #fca5a5; }
-
-  .candy-cane-theme .mermaid-diagram {
-    background: #0f172a !important;
-    border: 1px solid rgba(220,38,38,.35) !important;
-  }
-
-  .candy-cane-theme .christmas-pill {
-    background: transparent !important;
-    border-color: rgba(220,38,38,.35) !important;
-    color: #fca5a5 !important;
-  }
-}
-
-@layer components {
-  /* Light Candy Cane + Christmas: hard red/white/green accents; no smooth gradients */
-  .candy-cane-theme {
-    background-image: none !important;
-    background-color: #fffaf5 !important;
-    color: #1f2937 !important;
-  }
-
-  .candy-cane-theme h1,
-  .candy-cane-theme h2,
-  .candy-cane-theme h3,
-  .candy-cane-theme h4 { color: #14532d !important; }
-
-  .candy-cane-theme .gradient-text {
-    background: none !important;
-    background-image: none !important;
-    -webkit-background-clip: border-box !important;
-    background-clip: border-box !important;
-    -webkit-text-fill-color: currentColor !important;
-    color: #b91c1c !important;
-  }
-
-  .candy-cane-theme .nav-link::after { background: #b91c1c !important; }
-
-  .candy-cane-theme nav,
-  .candy-cane-theme footer {
-    background-color: #ffffff !important;
-    background-image: none !important;
-    border-color: #fecaca !important;
-    color: #1f2937 !important;
-  }
-  .candy-cane-theme nav a,
-  .candy-cane-theme footer a { color: #4b5563 !important; }
-  .candy-cane-theme nav a:hover,
-  .candy-cane-theme footer a:hover { color: #b91c1c !important; }
-  .candy-cane-theme nav a:hover { background-color: #fee2e2 !important; }
-
-  .candy-cane-theme .christmas-ribbon {
-    background-color: #ffffff !important;
-    background-image: none !important;
-    color: #b91c1c !important;
-    border: 1px solid #fecaca !important;
-  }
-
-  .candy-cane-stripe {
-    display: block;
-    height: .55rem;
-    border-radius: 999px;
-    background-image: repeating-linear-gradient(
-      90deg,
-      #dc2626 0 18px,
-      #ffffff 18px 36px,
-      #15803d 36px 54px
-    );
-  }
-  .candy-cane-theme .candy-cane-stripe { margin-bottom: 1.5rem; }
-
-  .candy-cane-theme .wiki-card::before {
-    content: '';
-    display: block;
-    height: .4rem;
-    margin: -1.25rem -1.25rem 1rem;
-    border-radius: 1rem 1rem 0 0;
-    background-image: repeating-linear-gradient(
-      90deg,
-      #dc2626 0 14px,
-      #ffffff 14px 28px,
-      #15803d 28px 42px
-    );
-  }
-
-  .candy-cane-theme .diagram-container {
-    background: #ffffff !important;
-    border: 1px solid #fecaca !important;
-    box-shadow: none !important;
-  }
-  .candy-cane-theme .diagram-container::before {
-    content: '';
-    display: block;
-    height: .35rem;
-    margin: -1.5rem -1.5rem 1.25rem;
-    border-radius: 1rem 1rem 0 0;
-    background-image: repeating-linear-gradient(
-      90deg,
-      #dc2626 0 14px,
-      #ffffff 14px 28px,
-      #15803d 28px 42px
-    );
-  }
-
-  .candy-cane-theme .wiki-card {
-    background: #ffffff !important;
-    border: 1px solid #fecaca !important;
-    color: #1f2937 !important;
-  }
-  .candy-cane-theme .wiki-card:hover { border-color: #dc2626 !important; }
-  .candy-cane-theme .wiki-card h3 { color: #14532d !important; }
-  .candy-cane-theme .wiki-card p { color: #4b5563 !important; }
-
-  .candy-cane-theme .wiki-kicker {
-    background: #fff1f2 !important;
-    color: #b91c1c !important;
-    border: 1px solid #fecaca !important;
-  }
-
-  .candy-cane-theme .wiki-icon,
-  .candy-cane-theme .wiki-accent-indigo,
-  .candy-cane-theme .wiki-accent-cyan,
-  .candy-cane-theme .wiki-accent-emerald,
-  .candy-cane-theme .wiki-accent-amber,
-  .candy-cane-theme .wiki-accent-rose,
-  .candy-cane-theme .wiki-accent-violet {
-    background: #b91c1c !important;
-    background-image: none !important;
-    color: #ffffff !important;
-  }
-
-  .candy-cane-theme .wiki-accent-cyan,
-  .candy-cane-theme .wiki-accent-emerald,
-  .candy-cane-theme .wiki-accent-amber,
-  .candy-cane-theme .wiki-accent-violet { background-color: #15803d !important; }
-
-  .candy-cane-theme .card-hover:hover { box-shadow: none !important; }
-
-  .candy-cane-theme .markdown-body { color: #1f2937 !important; }
-  .candy-cane-theme .markdown-body h1::before { content: '🔔'; margin-right: .45rem; }
-  .candy-cane-theme .markdown-body h1::after { content: ' ⭐'; color: #15803d; }
-  .candy-cane-theme .markdown-body h2::before { content: '🎄'; color: #b91c1c; margin-right: .4rem; }
-  .candy-cane-theme .markdown-body h3::before { content: '🎁'; color: #15803d; margin-right: .35rem; }
-  .candy-cane-theme .markdown-body a { color: #b91c1c !important; }
-  .candy-cane-theme .markdown-body h3 { color: #14532d !important; }
-  .candy-cane-theme .markdown-body strong { color: #14532d !important; }
-  .candy-cane-theme .markdown-body li::marker { color: #b91c1c !important; }
-  .candy-cane-theme .markdown-body blockquote {
-    background: #f0fdf4 !important;
-    border-left-color: #15803d !important;
-    color: #1f2937 !important;
-  }
-
-  .candy-cane-theme .inline-code {
-    background: #fee2e2 !important;
-    color: #991b1b !important;
-    border-color: #fecaca !important;
-  }
-  .candy-cane-theme .markdown-body pre {
-    background: #f8fafc !important;
-    border: 1px solid #fecaca !important;
-    color: #1f2937 !important;
-  }
-  .candy-cane-theme .markdown-body pre code { color: #1f2937 !important; }
-
-  .candy-cane-theme .markdown-body table { border-color: #fecaca !important; }
-  .candy-cane-theme .markdown-body thead { background: #ecfdf5 !important; }
-  .candy-cane-theme .markdown-body th { color: #14532d !important; border-color: #fecaca !important; }
-  .candy-cane-theme .markdown-body td { border-color: #fecaca !important; color: #1f2937 !important; }
-  .candy-cane-theme .markdown-body tbody tr:nth-child(even) { background: #fff1f2 !important; }
-
-  .candy-cane-theme .mermaid-diagram {
-    background: #ffffff !important;
-    border: 1px solid #fecaca !important;
-  }
-
-  .candy-cane-theme .christmas-pill {
-    background: #fff1f2 !important;
-    border-color: #fecaca !important;
-    color: #b91c1c !important;
   }
 
   .christmas-ornaments {
@@ -700,41 +140,313 @@
     max-width: 100%;
     margin: 0 auto 1.5rem;
     padding: .75rem 1rem;
-    border: 1px solid #fecaca;
+    border: 1px solid var(--line);
     border-radius: 999px;
-    background: #ffffff;
+    background-color: var(--surface);
   }
   .christmas-ornaments svg { flex-shrink: 0; }
 
-  .candy-cane-theme .snowflake {
-    color: #b91c1c;
-    text-shadow: none;
-  }
-}
-
-@layer components {
-  .greeting-page {
-    --xmas-red: #b80a1e;        /* bright Christmas red sampled from image */
-    --xmas-deep-red: #73030b;   /* deep red sampled from image */
-    --xmas-paper: #f0ece6;      /* warm paper sampled from image */
-    --xmas-cream: #edeae4;      /* soft light sampled from image */
-    --xmas-taupe: #b4a293;      /* muted taupe sampled from image */
-    --xmas-ink: #3f3530;
-    color: var(--xmas-ink);
+  .christmas-tree-row,
+  .christmas-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background-color: var(--surface);
+    color: var(--xmas-green);
+    padding: .3rem .7rem;
+    font-size: .75rem;
+    font-weight: 800;
   }
 
+  .candy-cane-stripe {
+    display: block;
+    height: .55rem;
+    border-radius: 999px;
+    background-image: repeating-linear-gradient(90deg, var(--xmas-red) 0 18px, var(--xmas-white) 18px 36px);
+  }
+  .candy-cane-theme .candy-cane-stripe { margin-bottom: 1.5rem; }
+
+  /* Wiki */
+  .wiki-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0,1fr));
+    gap: 1rem;
+  }
+  @media (min-width: 760px) { .wiki-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (min-width: 1100px) { .wiki-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+
+  .wiki-card {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    min-height: 190px;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--xmas-red);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    color: var(--ink);
+    padding: 1.25rem;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(74,51,39,.06);
+  }
+  .wiki-card h3 { color: var(--xmas-red); font-size: 1.06rem; margin-bottom: .45rem; }
+  .wiki-card p { color: var(--muted); font-size: .875rem; line-height: 1.55; }
+
+  .wiki-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background-color: var(--surface-soft);
+    color: var(--xmas-red);
+    padding: .2rem .55rem;
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+  }
+
+  .wiki-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: var(--xmas-red);
+    color: var(--xmas-white);
+    font-weight: 800;
+  }
+
+  .wiki-accent-indigo { background-color: var(--xmas-red) !important; color: var(--xmas-white) !important; }
+  .wiki-accent-cyan { background-color: var(--xmas-green) !important; color: var(--xmas-white) !important; }
+  .wiki-accent-emerald { background-color: var(--xmas-green) !important; color: var(--xmas-white) !important; }
+  .wiki-accent-amber { background-color: var(--xmas-gold) !important; color: var(--xmas-brown) !important; }
+  .wiki-accent-rose { background-color: var(--xmas-crimson) !important; color: var(--xmas-white) !important; }
+  .wiki-accent-violet { background-color: var(--xmas-green) !important; color: var(--xmas-white) !important; }
+
+  /* Page sections */
+  .diagram-container {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    overflow: hidden;
+  }
+  .diagram-container::before {
+    content: '';
+    display: block;
+    height: .4rem;
+    margin: -1.5rem -1.5rem 1.25rem;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background-image: repeating-linear-gradient(90deg, var(--xmas-red) 0 14px, var(--xmas-white) 14px 28px);
+  }
+
+  /* Mermaid diagrams */
+  .mermaid-diagram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--xmas-white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin: 1.25rem 0 1.75rem;
+    min-height: 120px;
+  }
+  .mermaid-diagram svg { max-width: 100%; height: auto; }
+
+  .mermaid-diagram svg,
+  .mermaid-diagram svg text,
+  .mermaid-diagram svg tspan,
+  .mermaid-diagram svg foreignObject,
+  .mermaid-diagram svg foreignObject *,
+  .mermaid-diagram svg .label *,
+  .mermaid-diagram svg .nodeLabel *,
+  .mermaid-diagram svg .edgeLabel * {
+    color: var(--xmas-brown) !important;
+    fill: var(--xmas-brown) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .mermaid-diagram svg text,
+  .mermaid-diagram svg tspan { stroke: none !important; }
+  .mermaid-diagram svg foreignObject { overflow: visible !important; }
+
+  .mermaid-diagram svg .label,
+  .mermaid-diagram svg .label *,
+  .mermaid-diagram svg .nodeLabel,
+  .mermaid-diagram svg .nodeLabel *,
+  .mermaid-diagram svg .edgeLabel,
+  .mermaid-diagram svg .edgeLabel * { color: var(--xmas-brown) !important; }
+  .mermaid-diagram svg .edgeLabel { background-color: var(--xmas-white) !important; }
+  .mermaid-diagram svg .edgeLabel p,
+  .mermaid-diagram svg .edgeLabel span,
+  .mermaid-diagram svg .labelBkg { background-color: var(--xmas-white) !important; }
+  .mermaid-diagram svg .edgeLabel rect,
+  .mermaid-diagram svg .labelBkg rect { fill: var(--xmas-white) !important; opacity: 1 !important; }
+  .mermaid-diagram svg .labelBkg { background-color: var(--xmas-white) !important; }
+
+  .mermaid-diagram svg .node rect,
+  .mermaid-diagram svg .node circle,
+  .mermaid-diagram svg .node ellipse,
+  .mermaid-diagram svg .node polygon,
+  .mermaid-diagram svg .node path {
+    fill: var(--xmas-white) !important;
+    stroke: var(--xmas-red) !important;
+    opacity: 1 !important;
+  }
+  .mermaid-diagram svg .cluster rect { fill: var(--xmas-paper) !important; stroke: var(--xmas-brown) !important; opacity: 1 !important; }
+  .mermaid-diagram svg .cluster-label text,
+  .mermaid-diagram svg .cluster-label span { color: var(--xmas-brown) !important; fill: var(--xmas-brown) !important; }
+  .mermaid-diagram svg .edgePaths .path,
+  .mermaid-diagram svg .flowchart-link { stroke: var(--xmas-red) !important; }
+  .mermaid-diagram svg .marker { fill: var(--xmas-red) !important; stroke: var(--xmas-red) !important; }
+
+  .mermaid-error {
+    border: 1px dashed var(--xmas-red);
+    border-radius: .75rem;
+    padding: 1rem;
+    background-color: var(--xmas-white);
+    color: var(--xmas-brown);
+    white-space: pre-wrap;
+    margin: 1rem 0;
+  }
+
+  /* Code */
+  .inline-code,
+  .markdown-body code.inline-code {
+    background-color: var(--surface-soft);
+    color: var(--xmas-crimson);
+    border: 1px solid var(--line);
+    border-radius: .35rem;
+    padding: .1rem .35rem;
+    font-size: .88em;
+  }
+
+  /* Markdown */
+  .markdown-body {
+    max-width: 900px;
+    margin: 0 auto;
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: .98rem;
+  }
+  .markdown-body > :first-child { margin-top: 0; }
+  .markdown-body h1,
+  .markdown-body h2,
+  .markdown-body h3,
+  .markdown-body h4 { color: var(--xmas-green); scroll-margin-top: 6rem; }
+  .markdown-body h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin: 1.5rem 0 1rem; color: var(--xmas-red); }
+  .markdown-body h1::before { content: '🎄'; margin-right: .45rem; }
+  .markdown-body h1::after { content: ' ❄'; color: var(--xmas-green); }
+  .markdown-body h2 {
+    font-size: clamp(1.35rem, 3vw, 1.65rem);
+    margin: 2.5rem 0 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--xmas-red);
+  }
+  .markdown-body h2::before { content: '🎁'; color: var(--xmas-red); margin-right: .4rem; }
+  .markdown-body h2:first-child { padding-top: 0; border-top: 0; margin-top: 0; }
+  .markdown-body h3 { font-size: 1.12rem; margin: 1.75rem 0 .75rem; color: var(--xmas-red); }
+  .markdown-body h3::before { content: '🔔'; color: var(--xmas-green); margin-right: .35rem; }
+  .markdown-body h4 { font-size: 1rem; margin: 1.25rem 0 .5rem; }
+  .markdown-body p { margin: .75rem 0 1rem; color: var(--ink); }
+  .markdown-body ul,
+  .markdown-body ol { margin: .75rem 0 1.25rem; padding-left: 1.4rem; color: var(--ink); }
+  .markdown-body ul { list-style: disc; }
+  .markdown-body ol { list-style: decimal; }
+  .markdown-body li { margin: .35rem 0; padding-left: .2rem; }
+  .markdown-body li::marker { color: var(--xmas-red); }
+  .markdown-body strong { color: var(--xmas-green); }
+  .markdown-body em { color: var(--ink); }
+  .markdown-body a { color: var(--xmas-red); text-decoration: underline; text-underline-offset: 3px; }
+  .markdown-body hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+
+  .markdown-body blockquote {
+    border-left: 4px solid var(--xmas-green);
+    border-radius: .5rem;
+    margin: 1.25rem 0;
+    padding: .75rem 1rem;
+    background-color: #f0f1e8;
+    color: var(--ink);
+  }
+
+  .markdown-body pre {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: .85rem;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    margin: 1rem 0 1.5rem;
+    color: var(--ink);
+  }
+  .markdown-body pre code { color: var(--ink); background: transparent; padding: 0; border: 0; }
+
+  .markdown-body table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    border: 1px solid var(--line);
+    border-radius: .85rem;
+    margin: 1.25rem 0 1.75rem;
+    font-size: .875rem;
+    background-color: var(--surface);
+  }
+  .markdown-body thead { background-color: var(--xmas-paper); }
+  .markdown-body th {
+    text-align: left;
+    color: var(--xmas-green);
+    font-weight: 800;
+    padding: .75rem .85rem;
+    border-bottom: 1px solid var(--line-strong);
+    white-space: nowrap;
+  }
+  .markdown-body td { padding: .75rem .85rem; border-top: 1px solid var(--line); vertical-align: top; color: var(--ink); }
+  .markdown-body tbody tr:nth-child(even) { background-color: var(--surface-soft); }
+
+  /* CodeBlock component */
+  .relative.group.rounded-xl { color: var(--ink); }
+
+  /* Separate Christmas panels */
+  .christmas-red-white { background-color: var(--xmas-red) !important; color: var(--xmas-white) !important; }
+  .christmas-red-white h1,
+  .christmas-red-white h2,
+  .christmas-red-white h3,
+  .christmas-red-white p,
+  .christmas-red-white span,
+  .christmas-red-white strong,
+  .christmas-red-white em,
+  .christmas-red-white .gradient-text { color: var(--xmas-white) !important; }
+
+  .christmas-green-white { background-color: var(--xmas-white); color: var(--xmas-green); border-color: var(--xmas-green); }
+  .christmas-green-white h1,
+  .christmas-green-white h2,
+  .christmas-green-white h3 { color: var(--xmas-green) !important; }
+
+  /* Greeting page */
+  .greeting-page { color: var(--ink); }
   .greeting-page h1,
   .greeting-page h2,
-  .greeting-page h3 { color: var(--xmas-red) !important; }
+  .greeting-page h3 { color: var(--xmas-red); }
 
   .greeting-hero {
     display: grid;
     grid-template-columns: 1fr;
     gap: 2rem;
     align-items: center;
-    border: 1px solid rgba(115,3,11,.18);
-    border-radius: 1.5rem;
-    background-color: var(--xmas-paper);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background-color: var(--surface);
     padding: clamp(1.25rem, 4vw, 3rem);
     margin-bottom: 1.5rem;
   }
@@ -744,9 +456,9 @@
     display: inline-flex;
     align-items: center;
     gap: .45rem;
-    border: 1px solid rgba(184,10,30,.25);
+    border: 1px solid var(--line);
     border-radius: 999px;
-    background-color: #ffffff;
+    background-color: var(--surface-soft);
     color: var(--xmas-red);
     padding: .35rem .75rem;
     font-size: .75rem;
@@ -761,12 +473,12 @@
     margin-bottom: 1.25rem;
   }
   .greeting-page h1 svg { color: var(--xmas-red); margin: .25rem; }
-  .greeting-page p { color: #4f4741; line-height: 1.75; }
+  .greeting-page p { color: var(--ink); line-height: 1.75; }
   .greeting-page .greeting-lead { font-size: 1.08rem; }
   .greeting-page code {
-    background-color: var(--xmas-cream);
-    color: var(--xmas-deep-red);
-    border: 1px solid rgba(115,3,11,.16);
+    background-color: var(--surface-soft);
+    color: var(--xmas-crimson);
+    border: 1px solid var(--line);
     border-radius: .35rem;
     padding: .1rem .35rem;
     font-size: .9em;
@@ -774,28 +486,28 @@
 
   .greeting-bluff {
     display: inline-block;
-    border: 1px solid rgba(184,10,30,.28);
+    border: 1px solid var(--xmas-gold);
     border-radius: 999px;
-    background-color: #ffffff;
-    color: var(--xmas-red);
+    background-color: var(--surface);
+    color: var(--xmas-brown);
     padding: .45rem .85rem;
     font-weight: 800;
     margin: 1rem 0 1.25rem;
   }
 
   .greeting-apology {
-    border-left: 4px solid var(--xmas-red);
+    border-left: 4px solid var(--xmas-green);
     border-radius: .75rem;
-    background-color: #ffffff;
-    color: var(--xmas-ink);
+    background-color: #f0f1e8;
+    color: var(--ink);
     padding: 1rem 1.1rem;
     margin: 1.5rem 0;
     font-style: normal;
   }
-  .greeting-apology strong { color: var(--xmas-red); }
+  .greeting-apology strong { color: var(--xmas-green); }
 
   .greeting-signoff { font-size: 1.05rem; margin-top: 1.25rem; }
-  .greeting-signoff strong { color: var(--xmas-deep-red); }
+  .greeting-signoff strong { color: var(--xmas-red); }
 
   .greeting-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
   .greeting-button,
@@ -810,16 +522,16 @@
     font-weight: 800;
     text-decoration: none;
   }
-  .greeting-button { background-color: var(--xmas-red); color: #fff; }
-  .greeting-button:hover { background-color: var(--xmas-deep-red); }
-  .greeting-button-secondary { background-color: #ffffff; color: var(--xmas-deep-red); border: 1px solid rgba(115,3,11,.25); }
-  .greeting-button-secondary:hover { background-color: var(--xmas-cream); }
+  .greeting-button { background-color: var(--xmas-red); color: var(--xmas-white); }
+  .greeting-button:hover { background-color: var(--xmas-crimson); color: var(--xmas-white); }
+  .greeting-button-secondary { background-color: var(--xmas-white); color: var(--xmas-red); border: 1px solid var(--line-strong); }
+  .greeting-button-secondary:hover { background-color: var(--xmas-paper); }
 
   .greeting-image-card {
     margin: 0;
-    border: 1px solid rgba(115,3,11,.18);
-    border-radius: 1.25rem;
-    background-color: var(--xmas-cream);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background-color: var(--surface-soft);
     padding: .75rem;
   }
   .greeting-image-frame {
@@ -827,27 +539,19 @@
     width: 100%;
     aspect-ratio: 1;
     overflow: hidden;
-    border-radius: .9rem;
+    border-radius: 14px;
     background-color: var(--xmas-paper);
   }
   .greeting-image { object-fit: cover; }
-  .greeting-image-card figcaption {
-    display: flex;
-    align-items: center;
-    gap: .4rem;
-    color: #6f6258;
-    font-size: .8rem;
-    padding: .75rem .35rem .25rem;
-  }
 
   .greeting-symbols {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: .85rem;
-    border: 1px solid rgba(115,3,11,.15);
+    border: 1px solid var(--line);
     border-radius: 999px;
-    background-color: #ffffff;
+    background-color: var(--surface);
     padding: .75rem 1rem;
     margin: 1.5rem 0;
     font-size: 1.25rem;
@@ -862,464 +566,11 @@
   @media (min-width: 1050px) { .greeting-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
 
   .greeting-card {
-    border: 1px solid rgba(115,3,11,.16);
-    border-radius: 1rem;
-    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background-color: var(--surface);
     padding: 1rem;
   }
-  .greeting-card h2 { font-size: .95rem; line-height: 1.45; margin-bottom: .45rem; }
-  .greeting-card p { color: #6f6258; font-size: .875rem; line-height: 1.55; }
-}
-
-@layer components {
-  /* Final light green + white + warm paper; no red + white + green mixing */
-  .candy-cane-theme {
-    background-color: #f8fbf5 !important;
-    color: #1f2937 !important;
-  }
-
-  .candy-cane-theme h1,
-  .candy-cane-theme h2,
-  .candy-cane-theme h3,
-  .candy-cane-theme h4 { color: #14532d !important; }
-
-  .candy-cane-theme .gradient-text { color: #14532d !important; }
-  .candy-cane-theme .nav-link::after { background-color: #15803d !important; }
-
-  .candy-cane-theme nav,
-  .candy-cane-theme footer {
-    border-color: #d7ead8 !important;
-    background-color: #ffffff !important;
-  }
-  .candy-cane-theme nav a,
-  .candy-cane-theme footer a { color: #4b5563 !important; }
-  .candy-cane-theme nav a:hover,
-  .candy-cane-theme footer a:hover { color: #14532d !important; }
-  .candy-cane-theme nav a:hover { background-color: #ecfdf5 !important; }
-  .candy-cane-theme nav a[class*="bg-green-50"] {
-    background-color: #ecfdf5 !important;
-    color: #14532d !important;
-  }
-
-  .candy-cane-stripe,
-  .candy-cane-theme .candy-cane-stripe {
-    background-image: repeating-linear-gradient(90deg, #15803d 0 18px, #ffffff 18px 36px) !important;
-  }
-
-  .candy-cane-theme .wiki-card::before,
-  .candy-cane-theme .diagram-container::before {
-    background-image: repeating-linear-gradient(90deg, #15803d 0 14px, #ffffff 14px 28px) !important;
-  }
-
-  .candy-cane-theme .diagram-container { border-color: #d7ead8 !important; }
-  .candy-cane-theme .wiki-card {
-    border-color: #d7ead8 !important;
-    background-color: #ffffff !important;
-  }
-  .candy-cane-theme .wiki-card:hover { border-color: #15803d !important; }
-  .candy-cane-theme .wiki-card h3 { color: #14532d !important; }
-  .candy-cane-theme .wiki-card p { color: #4b5563 !important; }
-
-  .candy-cane-theme .wiki-kicker {
-    background-color: #ecfdf5 !important;
-    color: #14532d !important;
-    border-color: #bbf7d0 !important;
-  }
-
-  .candy-cane-theme .wiki-icon,
-  .candy-cane-theme .wiki-accent-indigo,
-  .candy-cane-theme .wiki-accent-cyan,
-  .candy-cane-theme .wiki-accent-emerald,
-  .candy-cane-theme .wiki-accent-amber,
-  .candy-cane-theme .wiki-accent-rose,
-  .candy-cane-theme .wiki-accent-violet { background-color: #15803d !important; }
-
-  .candy-cane-theme .markdown-body a,
-  .candy-cane-theme .markdown-body li::marker,
-  .candy-cane-theme .markdown-body h3 { color: #14532d !important; }
-  .candy-cane-theme .inline-code {
-    background-color: #ecfdf5 !important;
-    color: #14532d !important;
-    border-color: #bbf7d0 !important;
-  }
-  .candy-cane-theme .markdown-body table,
-  .candy-cane-theme .markdown-body th,
-  .candy-cane-theme .markdown-body td { border-color: #d7ead8 !important; }
-  .candy-cane-theme .markdown-body thead { background-color: #f0fdf4 !important; }
-  .candy-cane-theme .markdown-body tbody tr:nth-child(even) { background-color: #f7fbf5 !important; }
-}
-
-@layer components {
-  /* Image-derived warm palette + preferred green accents */
-  .candy-cane-theme {
-    background-color: #f4efeb !important;      /* sampled warm paper */
-    color: #2f241c !important;                 /* sampled dark taupe ink */
-  }
-
-  .candy-cane-theme h1,
-  .candy-cane-theme h2,
-  .candy-cane-theme h3,
-  .candy-cane-theme h4 { color: #14532d !important; }
-  .candy-cane-theme .gradient-text { color: #14532d !important; }
-
-  .candy-cane-theme nav,
-  .candy-cane-theme footer { border-color: #d3c1bb !important; }
-  .candy-cane-theme nav,
-  .candy-cane-theme footer,
-  .candy-cane-theme .wiki-card,
-  .candy-cane-theme .diagram-container { background-color: #fffdf9 !important; }
-
-  .candy-cane-theme .wiki-card { border-color: #d3c1bb !important; }
-  .candy-cane-theme .wiki-card p,
-  .candy-cane-theme .markdown-body { color: #4f4741 !important; }
-  .candy-cane-theme .wiki-card h3 { color: #14532d !important; }
-
-  .candy-cane-stripe,
-  .candy-cane-theme .candy-cane-stripe {
-    background-image: repeating-linear-gradient(90deg, #15803d 0 18px, #e7deda 18px 36px) !important;
-  }
-  .candy-cane-theme .wiki-card::before,
-  .candy-cane-theme .diagram-container::before {
-    background-image: repeating-linear-gradient(90deg, #15803d 0 14px, #e7deda 14px 28px) !important;
-  }
-
-  .candy-cane-theme .wiki-kicker { border-color: #bbf7d0 !important; }
-  .candy-cane-theme .inline-code { border-color: #d3c1bb !important; }
-  .candy-cane-theme .markdown-body table,
-  .candy-cane-theme .markdown-body th,
-  .candy-cane-theme .markdown-body td { border-color: #d3c1bb !important; }
-  .candy-cane-theme .markdown-body thead { background-color: #e7deda !important; }
-  .candy-cane-theme .markdown-body tbody tr:nth-child(even) { background-color: #f4efeb !important; }
-}
-
-@layer components {
-  /* Christmas: Christmas trees; red+white / green+white, never red+white+green mixed */
-  .candy-cane-theme .christmas-ornaments {
-    border-color: #d7ead8 !important;
-    background-color: #ffffff !important;
-  }
-
-  .candy-cane-theme .christmas-tree-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .75rem;
-    padding: .65rem;
-    border-radius: 999px;
-    border: 1px solid #d7ead8;
-    background-color: #ffffff;
-    color: #15803d;
-  }
-
-  .candy-cane-stripe,
-  .candy-cane-theme .candy-cane-stripe {
-    background-image: repeating-linear-gradient(90deg, #15803d 0 18px, #ffffff 18px 36px) !important;
-  }
-  .candy-cane-theme .wiki-card::before,
-  .candy-cane-theme .diagram-container::before {
-    background-image: repeating-linear-gradient(90deg, #15803d 0 14px, #ffffff 14px 28px) !important;
-  }
-
-  .candy-cane-theme .wiki-card { border-top: 4px solid #15803d !important; }
-  .candy-cane-theme .wiki-card::before { display: none; }
-  .candy-cane-theme .wiki-icon { background-color: #15803d !important; color: #ffffff !important; }
-
-  .candy-cane-theme .markdown-body h1::before { content: '🎄'; margin-right: .45rem; }
-  .candy-cane-theme .markdown-body h1::after { content: ' ❄'; color: #15803d; }
-  .candy-cane-theme .markdown-body h2::before { content: '🎄'; color: #15803d; margin-right: .4rem; }
-  .candy-cane-theme .markdown-body h3::before { content: '🔔'; color: #15803d; margin-right: .35rem; }
-
-  /* Optional separate red + white Christmas panel; don't combine with green */
-  .christmas-red-white { background-color: #b91c1c; color: #ffffff; }
-  .christmas-red-white h1,
-  .christmas-red-white h2,
-  .christmas-red-white h3,
-  .christmas-red-white p,
-  .christmas-red-white .gradient-text { color: #ffffff !important; }
-
-  /* Optional separate green + white Christmas panel; don't combine with red */
-  .christmas-green-white { background-color: #ffffff; color: #14532d; border: 1px solid #d7ead8; }
-  .christmas-green-white h1,
-  .christmas-green-white h2,
-  .christmas-green-white h3 { color: #14532d !important; }
-}
-
-@layer components {
-  /* Mermaid readability: force high-contrast ink + opaque light labels in current theme */
-  .mermaid-diagram svg,
-  .mermaid-diagram svg text,
-  .mermaid-diagram svg tspan,
-  .mermaid-diagram svg foreignObject,
-  .mermaid-diagram svg foreignObject * {
-    color: #1f2937 !important;
-    fill: #1f2937 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-  }
-
-  .mermaid-diagram svg text,
-  .mermaid-diagram svg tspan { stroke: none !important; }
-  .mermaid-diagram svg foreignObject { overflow: visible !important; }
-
-  .mermaid-diagram svg .label,
-  .mermaid-diagram svg .label *,
-  .mermaid-diagram svg .nodeLabel,
-  .mermaid-diagram svg .nodeLabel *,
-  .mermaid-diagram svg .edgeLabel,
-  .mermaid-diagram svg .edgeLabel *,
-  .mermaid-diagram svg .labelBkg,
-  .mermaid-diagram svg .labelBkg * { color: #1f2937 !important; }
-
-  .mermaid-diagram svg .edgeLabel { background-color: #ffffff !important; }
-  .mermaid-diagram svg .edgeLabel p,
-  .mermaid-diagram svg .edgeLabel span,
-  .mermaid-diagram svg .labelBkg { background-color: #ffffff !important; }
-  .mermaid-diagram svg .edgeLabel rect,
-  .mermaid-diagram svg .labelBkg rect { fill: #ffffff !important; opacity: 1 !important; }
-  .mermaid-diagram svg .labelBkg { background-color: #ffffff !important; }
-
-  /* Keep node + cluster fills light, not dark */
-  .mermaid-diagram svg .node rect,
-  .mermaid-diagram svg .node circle,
-  .mermaid-diagram svg .node ellipse,
-  .mermaid-diagram svg .node polygon,
-  .mermaid-diagram svg .node path { fill: #ffffff !important; opacity: 1 !important; }
-  .mermaid-diagram svg .cluster rect { fill: #f0fdf4 !important; opacity: 1 !important; }
-}
-
-@layer components {
-  /* Apply exact sampled image palette app-wide */
-  .candy-cane-theme {
-    background-color: #e7deda !important;       /* sampled warm paper */
-    color: #25170b !important;                  /* sampled dark warm brown */
-  }
-
-  .candy-cane-theme h1,
-  .candy-cane-theme h2,
-  .candy-cane-theme h3,
-  .candy-cane-theme h4 { color: #8a0915 !important; } /* sampled Christmas red */
-  .candy-cane-theme .gradient-text { color: #8a0915 !important; }
-
-  .candy-cane-theme nav,
-  .candy-cane-theme footer,
-  .candy-cane-theme .wiki-card,
-  .candy-cane-theme .diagram-container,
-  .candy-cane-theme .mermaid-diagram { background-color: #fffdf9 !important; }
-
-  .candy-cane-theme nav,
-  .candy-cane-theme footer,
-  .candy-cane-theme .wiki-card,
-  .candy-cane-theme .diagram-container { border-color: #d3c1bb !important; }
-
-  .candy-cane-theme nav a,
-  .candy-cane-theme footer a { color: #563323 !important; }
-  .candy-cane-theme nav a:hover,
-  .candy-cane-theme footer a:hover { color: #8a0915 !important; }
-  .candy-cane-theme nav a:hover { background-color: #e7deda !important; }
-
-  .candy-cane-theme .wiki-card { border-top-color: #8a0915 !important; }
-  .candy-cane-theme .wiki-card:hover { border-color: #8a0915 !important; }
-  .candy-cane-theme .wiki-card h3 { color: #8a0915 !important; }
-  .candy-cane-theme .wiki-card p { color: #4f4741 !important; }
-  .candy-cane-theme .wiki-card p { color: #563323 !important; }
-
-  .candy-cane-theme .wiki-kicker {
-    background-color: #fffdf9 !important;
-    color: #8a0915 !important;
-    border-color: #d3c1bb !important;
-  }
-  .candy-cane-theme .wiki-icon { background-color: #8a0915 !important; color: #ffffff !important; }
-
-  .candy-cane-theme .nav-link::after { background-color: #8a0915 !important; }
-
-  .candy-cane-stripe,
-  .candy-cane-theme .candy-cane-stripe {
-    background-image: repeating-linear-gradient(90deg, #8a0915 0 18px, #ffffff 18px 36px) !important;
-  }
-  .candy-cane-theme .diagram-container::before {
-    background-image: repeating-linear-gradient(90deg, #8a0915 0 14px, #ffffff 14px 28px) !important;
-  }
-
-  .candy-cane-theme .inline-code {
-    background-color: #f4efeb !important;
-    color: #563323 !important;
-    border-color: #d3c1bb !important;
-  }
-
-  .candy-cane-theme .markdown-body { color: #25170b !important; }
-  .candy-cane-theme .markdown-body a { color: #8a0915 !important; }
-  .candy-cane-theme .markdown-body li::marker { color: #8a0915 !important; }
-  .candy-cane-theme .markdown-body h3 { color: #8a0915 !important; }
-  .candy-cane-theme .markdown-body strong { color: #563323 !important; }
-
-  .candy-cane-theme .markdown-body table,
-  .candy-cane-theme .markdown-body th,
-  .candy-cane-theme .markdown-body td { border-color: #d3c1bb !important; }
-  .candy-cane-theme .markdown-body thead { background-color: #e7deda !important; }
-  .candy-cane-theme .markdown-body tbody tr:nth-child(even) { background-color: #f4efeb !important; }
-
-  .candy-cane-theme .markdown-body h1::before,
-  .candy-cane-theme .markdown-body h1::after,
-  .candy-cane-theme .markdown-body h2::before,
-  .candy-cane-theme .markdown-body h3::before { color: #8a0915 !important; }
-
-  /* Diagram colors match sampled image palette + readable ink */
-  .mermaid-diagram svg,
-  .mermaid-diagram svg text,
-  .mermaid-diagram svg tspan,
-  .mermaid-diagram svg foreignObject,
-  .mermaid-diagram svg foreignObject *,
-  .mermaid-diagram svg .label *,
-  .mermaid-diagram svg .nodeLabel *,
-  .mermaid-diagram svg .edgeLabel * { color: #25170b !important; }
-  .mermaid-diagram svg text,
-  .mermaid-diagram svg tspan,
-  .mermaid-diagram svg foreignObject,
-  .mermaid-diagram svg foreignObject *,
-  .mermaid-diagram svg .label *,
-  .mermaid-diagram svg .nodeLabel *,
-  .mermaid-diagram svg .edgeLabel * { fill: #25170b !important; }
-  .mermaid-diagram svg .cluster-label text,
-  .mermaid-diagram svg .cluster-label span { color: #563323 !important; fill: #563323 !important; }
-  .mermaid-diagram svg .node rect,
-  .mermaid-diagram svg .node circle,
-  .mermaid-diagram svg .node ellipse,
-  .mermaid-diagram svg .node polygon,
-  .mermaid-diagram svg .node path { stroke: #8a0915 !important; }
-  .mermaid-diagram svg .cluster rect { fill: #f4efeb !important; stroke: #d3c1bb !important; }
-  .mermaid-diagram svg .edgePaths .path,
-  .mermaid-diagram svg .flowchart-link { stroke: #8a0915 !important; }
-  .mermaid-diagram svg .marker { fill: #8a0915 !important; stroke: #8a0915 !important; }
-
-  /* Separate Christmas accents, not mixed in same panel */
-  .christmas-red-white { background-color: #8a0915 !important; color: #ffffff !important; }
-  .christmas-green-white { background-color: #ffffff !important; color: #14532d !important; }
-}
-
-@layer components {
-  /* Final palette: user-specified Candy Cane-themed Santa image */
-  :root {
-    --xmas-red: #C41E24;      /* Candy Red */
-    --xmas-white: #F5F3EE;    /* Snow White */
-    --xmas-crimson: #8A1217;  /* Deep Crimson */
-    --xmas-green: #273A27;    /* Pine Green */
-    --xmas-gold: #F5C469;     /* Warm Gold */
-    --xmas-paper: #D8CFC2;    /* Warm Cream */
-    --xmas-brown: #4A3327;    /* Espresso Brown */
-  }
-
-  .candy-cane-theme {
-    background-color: var(--xmas-paper) !important;
-    color: var(--xmas-brown) !important;
-  }
-
-  .candy-cane-theme h1,
-  .candy-cane-theme h2,
-  .candy-cane-theme h3,
-  .candy-cane-theme h4 { color: var(--xmas-red) !important; }
-  .candy-cane-theme .gradient-text { color: var(--xmas-red) !important; }
-
-  .candy-cane-theme nav,
-  .candy-cane-theme footer,
-  .candy-cane-theme .wiki-card,
-  .candy-cane-theme .diagram-container,
-  .candy-cane-theme .mermaid-diagram { background-color: var(--xmas-white) !important; }
-
-  .candy-cane-theme nav,
-  .candy-cane-theme footer,
-  .candy-cane-theme .wiki-card,
-  .candy-cane-theme .diagram-container { border-color: var(--xmas-paper) !important; }
-
-  .candy-cane-theme nav a,
-  .candy-cane-theme footer a { color: var(--xmas-brown) !important; }
-  .candy-cane-theme nav a:hover,
-  .candy-cane-theme footer a:hover { color: var(--xmas-red) !important; }
-  .candy-cane-theme nav a:hover { background-color: var(--xmas-paper) !important; }
-
-  .candy-cane-theme nav a[class*="bg-green-50"] {
-    background-color: var(--xmas-white) !important;
-    color: var(--xmas-green) !important;
-  }
-
-  .candy-cane-theme .wiki-card { border-top-color: var(--xmas-red) !important; }
-  .candy-cane-theme .wiki-card:hover { border-color: var(--xmas-red) !important; }
-  .candy-cane-theme .wiki-card h3 { color: var(--xmas-red) !important; }
-  .candy-cane-theme .wiki-card p { color: var(--xmas-brown) !important; }
-
-  .candy-cane-theme .wiki-kicker {
-    background-color: var(--xmas-white) !important;
-    color: var(--xmas-red) !important;
-    border-color: var(--xmas-paper) !important;
-  }
-  .candy-cane-theme .wiki-icon { background-color: var(--xmas-red) !important; color: var(--xmas-white) !important; }
-  .candy-cane-theme .wiki-accent-emerald,
-  .candy-cane-theme .wiki-accent-cyan { background-color: var(--xmas-green) !important; }
-  .candy-cane-theme .wiki-accent-amber { background-color: var(--xmas-gold) !important; color: var(--xmas-brown) !important; }
-  .candy-cane-theme .wiki-accent-rose { background-color: var(--xmas-crimson) !important; }
-  .candy-cane-theme .nav-link::after { background-color: var(--xmas-red) !important; }
-
-  .candy-cane-stripe,
-  .candy-cane-theme .candy-cane-stripe {
-    background-image: repeating-linear-gradient(90deg, var(--xmas-red) 0 18px, var(--xmas-white) 18px 36px) !important;
-  }
-  .candy-cane-theme .diagram-container::before {
-    background-image: repeating-linear-gradient(90deg, var(--xmas-red) 0 14px, var(--xmas-white) 14px 28px) !important;
-  }
-
-  .candy-cane-theme .inline-code {
-    background-color: var(--xmas-paper) !important;
-    color: var(--xmas-crimson) !important;
-    border-color: var(--xmas-paper) !important;
-  }
-
-  .candy-cane-theme .markdown-body { color: var(--xmas-brown) !important; }
-  .candy-cane-theme .markdown-body a { color: var(--xmas-red) !important; }
-  .candy-cane-theme .markdown-body li::marker { color: var(--xmas-red) !important; }
-  .candy-cane-theme .markdown-body h3 { color: var(--xmas-red) !important; }
-  .candy-cane-theme .markdown-body strong { color: var(--xmas-green) !important; }
-
-  .candy-cane-theme .markdown-body table,
-  .candy-cane-theme .markdown-body th,
-  .candy-cane-theme .markdown-body td { border-color: var(--xmas-paper) !important; }
-  .candy-cane-theme .markdown-body thead { background-color: var(--xmas-paper) !important; }
-  .candy-cane-theme .markdown-body tbody tr:nth-child(even) { background-color: var(--xmas-white) !important; }
-
-  .candy-cane-theme .markdown-body h1::before,
-  .candy-cane-theme .markdown-body h1::after,
-  .candy-cane-theme .markdown-body h2::before,
-  .candy-cane-theme .markdown-body h3::before { color: var(--xmas-red) !important; }
-
-  /* Diagram text + accents */
-  .mermaid-diagram svg,
-  .mermaid-diagram svg text,
-  .mermaid-diagram svg tspan,
-  .mermaid-diagram svg foreignObject,
-  .mermaid-diagram svg foreignObject *,
-  .mermaid-diagram svg .label *,
-  .mermaid-diagram svg .nodeLabel *,
-  .mermaid-diagram svg .edgeLabel * { color: var(--xmas-brown) !important; }
-  .mermaid-diagram svg text,
-  .mermaid-diagram svg tspan,
-  .mermaid-diagram svg foreignObject,
-  .mermaid-diagram svg foreignObject *,
-  .mermaid-diagram svg .label *,
-  .mermaid-diagram svg .nodeLabel *,
-  .mermaid-diagram svg .edgeLabel * { fill: var(--xmas-brown) !important; }
-
-  .mermaid-diagram svg .node rect,
-  .mermaid-diagram svg .node circle,
-  .mermaid-diagram svg .node ellipse,
-  .mermaid-diagram svg .node polygon,
-  .mermaid-diagram svg .node path { fill: var(--xmas-white) !important; stroke: var(--xmas-red) !important; }
-  .mermaid-diagram svg .cluster rect { fill: var(--xmas-paper) !important; stroke: var(--xmas-brown) !important; }
-  .mermaid-diagram svg .edgePaths .path,
-  .mermaid-diagram svg .flowchart-link { stroke: var(--xmas-red) !important; }
-  .mermaid-diagram svg .marker { fill: var(--xmas-red) !important; stroke: var(--xmas-red) !important; }
-
-  /* Separate Christmas panels */
-  .christmas-red-white { background-color: var(--xmas-red) !important; color: var(--xmas-white) !important; }
-  .christmas-green-white { background-color: var(--xmas-white) !important; color: var(--xmas-green) !important; border-color: var(--xmas-green) !important; }
-  .christmas-green-white h1,
-  .christmas-green-white h2,
-  .christmas-green-white h3 { color: var(--xmas-green) !important; }
+  .greeting-card h2 { font-size: .95rem; line-height: 1.45; margin-bottom: .45rem; color: var(--xmas-red); }
+  .greeting-card p { color: var(--muted); font-size: .875rem; line-height: 1.55; }
 }
