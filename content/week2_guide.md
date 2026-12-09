@@ -90,6 +90,57 @@
 
 ## Part 3: Step-by-Step Hands-On Tutorial & Exercise
 
+### Tools & Prerequisites
+
+**Required tools**
+
+* **.NET SDK + C# editor + terminal** — same tools as Week 1; confirm `dotnet --version`.
+* **Week 1 `LibraryCatalog.Api` project** — or scaffold a fresh controller project named `LibraryCatalog.Api`.
+* **Git** — commit or backup before refactoring raw `Book` exposure.
+* **FluentValidation.AspNetCore** — installed in Step 2.
+* **API testing tool** — `requests.http`, Postman, Insomnia, Swagger UI, curl.
+* **Browser + DevTools** — inspect JSON response body + status code + `Location`.
+* **Swagger / OpenAPI viewer** — included with scaffold when enabled; verify request/response schemas.
+
+**Before you start**
+
+1. `dotnet build` succeeds.
+2. Week 1 `BooksController` works for GET + POST + DELETE.
+3. Project namespace is `LibraryCatalog.Api`; controller namespace is `LibraryCatalog.Api.Controllers`; model namespace is `LibraryCatalog.Api.Models`.
+4. You can send `Content-Type: application/json`.
+5. You know which `http://localhost:PORT` `dotnet run` printed; replace `http://localhost:5000`.
+6. Keep a known-good commit in case raw entity version needs comparison.
+
+**How each step is written**
+
+* **Checkpoint first** = what must already work.
+* **Where** = file/folder.
+* **What** = code to paste/replace.
+* **Run** = `dotnet build`, `dotnet run`, request test, or CLI.
+* **Expect** = successful output.
+* **If it fails** = first checks.
+
+**Tutorial flow**
+
+```mermaid
+flowchart TD
+    Start[Week 1 API builds] --> Dto[Step 1 DTO contracts]
+    Dto --> Build1{Build DTOs?}
+    Build1 -- no --> FixDto[Check records + namespaces]
+    FixDto --> Build1
+    Build1 -- yes --> Val[Step 2 FluentValidation + NuGet]
+    Val --> Build2{Validator builds?}
+    Build2 -- no --> FixVal[Check package + AbstractValidator + rules]
+    FixVal --> Build2
+    Build2 -- yes --> Map[Step 3 mapping]
+    Map --> Controller[Step 4 controller uses DTOs]
+    Controller --> Program[Step 5 register validation + ProblemDetails]
+    Program --> Build3{Build + run?}
+    Build3 -- no --> FixReg[Check registration order + usings + names]
+    FixReg --> Build3
+    Build3 -- yes --> Test[Step 6 valid + invalid + PUT + 404]
+```
+
 ### Exercise Goal: Refactor `LibraryCatalog.Api` with DTOs, Validation, and Problem Details
 
 Students will refactor the Week 1 `LibraryCatalog.Api` service to implement explicit Request and Response DTO contracts, enforce edge payload validation using `FluentValidation`, return standardized RFC 7807 `ProblemDetails` error payloads, and inspect endpoints using Swagger UI.
@@ -97,6 +148,13 @@ Students will refactor the Week 1 `LibraryCatalog.Api` service to implement expl
 ---
 
 ### Step 1: Define Immutable DTO Contracts (`DTOs/BookDtos.cs`)
+
+**Checkpoint first:** Week 1 project builds.  
+**Where:** project root; create `DTOs/BookDtos.cs`.  
+**What:** add `CreateBookRequest`, `UpdateBookRequest`, `BookResponseDto`.  
+**Run:** `dotnet build`.  
+**Expect:** build succeeds; no missing namespace; no conflicts with raw `Book`.  
+**If it fails:** check `record`, commas, parentheses, type names, namespace, existing `BookDtos`, or `BookResponseDto` name collisions.
 
 Create a folder named `DTOs` in the project root directory. Inside `DTOs`, create a file named `BookDtos.cs`:
 
@@ -138,6 +196,14 @@ Standard C# classes with `get; set;` auto-properties could be used instead of `r
 ---
 
 ### Step 2: Implement Decoupled Validation (`Validators/BookRequestValidators.cs`)
+
+**Checkpoint first:** DTOs added and Step 1 build passed.  
+**Where:** project root; create `Validators/BookRequestValidators.cs`.  
+**What:** add `CreateBookRequestValidator` + `UpdateBookRequestValidator`.  
+**Run CLI:** `dotnet add package FluentValidation.AspNetCore`.  
+**Run check:** `dotnet build`.  
+**Expect:** package restored; `AbstractValidator<T>`, `RuleFor`, `NotEmpty`, `Length`, `MaximumLength`, `InclusiveBetween` resolve.  
+**If it fails:** check package name, internet/NuGet restore, `using FluentValidation`, DTO namespace, rule property names, `DateTime`, quotes in `WithMessage`.
 
 Install the `FluentValidation.AspNetCore` NuGet package via your terminal:
 
@@ -200,6 +266,13 @@ Inline `[Required]` and `[Range]` data annotations could have been placed direct
 
 ### Step 3: Implement Mapping Extensions (`Mappings/BookMappingExtensions.cs`)
 
+**Checkpoint first:** DTOs + validators compile.  
+**Where:** project root; create `Mappings/BookMappingExtensions.cs`.  
+**What:** add `ToDto()` + `ToEntity()`.  
+**Run:** `dotnet build`.  
+**Expect:** extension methods resolve; only allowed fields are copied.  
+**If it fails:** check `this`, `static`, `public`, return types, `Book`, `BookResponseDto`, `CreateBookRequest`, property names, `Book.Id`, `Book.Title` spelling.
+
 Create a folder named `Mappings` in the project root directory. Inside `Mappings`, create `BookMappingExtensions.cs`:
 
 ```csharp
@@ -245,6 +318,13 @@ Third-party libraries like AutoMapper could perform property mapping automatical
 ---
 
 ### Step 4: Refactor `Controllers/BooksController.cs`
+
+**Checkpoint first:** DTOs + validation + mapping compile.  
+**Where:** `Controllers/BooksController.cs`.  
+**What:** replace raw `Book` request/response contracts with request DTOs + `BookResponseDto`.  
+**Run:** `dotnet build`.  
+**Expect:** controller compiles; no raw `Book` JSON contract on POST; GET returns `BookResponseDto`.  
+**If it fails:** check `using LibraryCatalog.Api.DTOs`, `using LibraryCatalog.Api.Mappings`, `[FromBody]`, `CreateBookRequest`, `UpdateBookRequest`, `ProblemDetails`, `ValidationProblemDetails`, `StatusCodes`, `nameof(GetById)`, `ToEntity`, `ToDto`.
 
 Update `Controllers/BooksController.cs` to accept Request DTOs and return `BookResponseDto` payloads:
 
@@ -373,6 +453,13 @@ public class BooksController : ControllerBase
 
 ### Step 5: Register Validation & ProblemDetails in `Program.cs`
 
+**Checkpoint first:** Controller refactor builds.  
+**Where:** `Program.cs`, in `builder.Services`.  
+**What:** add `AddProblemDetails`, `AddFluentValidationAutoValidation`, `AddValidatorsFromAssemblyContaining`.  
+**Run:** `dotnet run`.  
+**Expect:** app starts; validation failures return `400` + `ValidationProblemDetails`, not generic text; controller still runs only after validation.  
+**If it fails:** check `using FluentValidation`, `using FluentValidation.AspNetCore`, `using LibraryCatalog.Api.Validators`, registration before `builder.Build()`, `AddControllers()`, `[ApiController]`, correct validator type, custom filters overriding ProblemDetails.
+
 Update `Program.cs` to register FluentValidation, configure automatic validation pipeline execution, and enable RFC 7807 `ProblemDetails` services:
 
 ```csharp
@@ -418,6 +505,30 @@ Registers `AddProblemDetails()` to ensure exception and validation failures outp
 ---
 
 ### Step 6: Verification and Endpoint Testing
+
+**Checkpoint first:** App runs after Step 5.  
+**Where:** Swagger UI or `requests.http`.  
+**What:** test valid POST, invalid POST, valid PUT, missing GET/PUT/DELETE, invalid id, malformed JSON.  
+**Run:** `dotnet run`; replace `http://localhost:5000`.  
+**Expect checklist**
+
+* Valid `POST /api/books` → `201`, `Location`, `BookResponseDto`.
+* Invalid `POST /api/books` → `400`, `ValidationProblemDetails.errors`, no raw stack trace.
+* Invalid JSON / wrong Content-Type → `400`, safe ProblemDetails.
+* Valid `PUT /api/books/1` → `204`, or `200` if contract returns updated DTO.
+* `GET/PUT/DELETE /api/books/999` → `404`, `ProblemDetails`.
+* Response contains no sensitive/internal fields.
+* Swagger shows `CreateBookRequest`, `UpdateBookRequest`, `BookResponseDto`, `ValidationProblemDetails`, `ProblemDetails`, status codes.
+
+**If it fails**
+
+1. Check `400` shape first: is it `ValidationProblemDetails` + `errors`?
+2. Check `ProblemDetails` registration + no custom filter overriding output.
+3. Check FluentValidation registration + validator namespace + auto validation.
+4. Check `Content-Type`, JSON keys + casing, required fields, types.
+5. Check controller returns `CreatedAtAction`, `NoContent`, `NotFound`, `Ok`, not raw object.
+6. Check mapping allow‑list + DTO field names.
+7. Check `id` in route + `id` in body confusion for PUT.
 
 Start the application from your terminal:
 
@@ -472,6 +583,34 @@ Content-Type: application/json
 ### 4. Get Book By Invalid ID (Expect 404 ProblemDetails)
 GET http://localhost:5000/api/books/999
 Accept: application/json
+```
+
+**Required test requests** (adjust base URL + id + payload as needed)
+
+```http
+### Valid POST
+POST http://localhost:5000/api/books
+Content-Type: application/json
+
+{
+  "title": "Refactoring",
+  "author": "Martin Fowler",
+  "isAvailable": true,
+  "yearPublished": 1999
+}
+
+###
+
+### Invalid POST
+POST http://localhost:5000/api/books
+Content-Type: application/json
+
+{
+  "title": "",
+  "author": "",
+  "isAvailable": true,
+  "yearPublished": 1750
+}
 ```
 
 ---

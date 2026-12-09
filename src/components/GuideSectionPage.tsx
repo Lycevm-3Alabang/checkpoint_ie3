@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Snowflake } from "lucide-react";
 import MarkdownGuide from "@/components/MarkdownGuide";
 import type { WikiSection } from "@/lib/wikiSections";
 
@@ -37,7 +38,7 @@ export default function GuideSectionPage({
       <header className="mb-8 rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
-            {current.kicker && <div className="wiki-kicker mb-3 inline-block">{current.kicker}</div>}
+            {current.kicker && <div className="wiki-kicker mb-3 inline-block"><Snowflake className="w-3 h-3 inline mr-1" />{current.kicker}</div>}
             <h1 className="text-3xl font-extrabold text-slate-100 leading-tight">{current.title}</h1>
             <p className="text-slate-400 mt-3 leading-relaxed">{current.description}</p>
           </div>

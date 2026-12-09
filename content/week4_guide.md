@@ -60,6 +60,58 @@
 
 ## Part 3: Step-by-Step Hands-On Tutorial & Exercise
 
+### Tools & Prerequisites
+
+**Required tools**
+
+* **.NET SDK + C# editor + terminal** — confirm `dotnet --version`.
+* **Week 3 `LibraryCatalog.Api` project** — EF Core + `LibraryDbContext` + `BookEntity` + migrated SQLite database.
+* **Week 2 DTOs** — `CreateBookRequest`, `BookResponseDto`, validation + ProblemDetails.
+* **Git** — backup before extracting service layer.
+* **API testing tool** — `requests.http`, Postman, Insomnia, Swagger UI, curl.
+* **Separate frontend origin test** *(for CORS)* — any web app, `http://localhost:5173`, `http://localhost:3000`, or curl `OPTIONS` with `Origin`. No ReactJS implementation required.
+* **JWT testing tool** *(for concept checks)* — `jwt.ms`, Postman Bearer token, local test token; do not paste production secrets.
+
+**Before you start**
+
+1. `dotnet build` succeeds.
+2. Week 3 CRUD works; `LibraryDbContext` is registered `Scoped`; migration has run.
+3. `BooksController` currently has at least one DB operation; note what business logic is inside controller.
+4. Know project namespace `LibraryCatalog.Api`; `Controllers`, `Services`, `Data`, `DTOs`.
+5. Know `ConnectionStrings` + `DefaultConnection` + `library.db`.
+6. Know printed server port; replace `http://localhost:5000`.
+7. Know which origin should be allowed for CORS; trailing slashes must not be in `WithOrigins`.
+8. Confirm no `Singleton` currently captures `Scoped` services.
+
+**How each step is written**
+
+* **Checkpoint first** = what must already work.
+* **Where** = file/folder.
+* **What** = interface/service/controller/registration changes.
+* **Run** = `dotnet build`, `dotnet run`, `OPTIONS`, GET/POST/DELETE test.
+* **Expect** = successful output.
+* **If it fails** = first checks.
+
+**Tutorial flow**
+
+```mermaid
+flowchart TD
+    Start[Week 3 EF Core API builds] --> Interface[Step 1 IBookService]
+    Interface --> Service[Step 2 BookService implementation]
+    Service --> Build1{Service compiles?}
+    Build1 -- no --> FixTypes[Check async + DTO + BookEntity + mapping + EF Core]
+    FixTypes --> Build1
+    Build1 -- yes --> Controller[Step 3 Thin controller]
+    Controller --> Build2{Controller compiles?}
+    Build2 -- no --> FixCtor[Check constructor injection + interface + status mapping]
+    FixCtor --> Build2
+    Build2 -- yes --> Program[Step 4 DI + CORS registration + middleware order]
+    Program --> Build3{Run + test API?}
+    Build3 -- no --> FixDi[Check registration + scope + namespace + policy + CORS order]
+    FixDi --> Build3
+    Build3 -- yes --> Verify[Step 5 API + CORS + DI + JWT checklist]
+```
+
 ### Exercise Goal: Implement Service Layer, Dependency Injection, and CORS in `LibraryCatalog.Api`
 
 Students will refactor the `LibraryCatalog.Api` service by extracting business logic from `BooksController` into a dedicated `BookService`, registering dependencies in the ASP.NET Core DI container, and enabling CORS middleware for frontend integration.
@@ -67,6 +119,14 @@ Students will refactor the `LibraryCatalog.Api` service by extracting business l
 ---
 
 ### Step 1: Define the Service Interface (`Services/IBookService.cs`)
+
+**Checkpoint first:** Week 3 API + DTOs + EF Core build.  
+**Where:** project root; create `Services/IBookService.cs`.  
+**What:** list operations controller should call; keep HTTP types out.  
+**Run:** `dotnet build`.  
+**Expect:** interface type resolves; no `HttpContext`, `IActionResult`, `Ok`, `NotFound`, `BadRequest`, `CreatedAtAction` in interface.  
+**If it fails:** check `namespace`, `Task`, `IEnumerable`, `BookResponseDto`, `CreateBookRequest`, braces, semicolons, interface name `IBookService`.  
+**Design check:** service returns domain result / DTO / `bool` / `null`; controller maps to HTTP status. Don't hide all errors as generic `false` unless contract says.
 
 Create a `Services` folder in the project root. Inside `Services`, create `IBookService.cs`:
 
@@ -90,6 +150,14 @@ Defines an abstraction contract that decouples the controller from concrete busi
 ---
 
 ### Step 2: Implement the Service (`Services/BookService.cs`)
+
+**Checkpoint first:** `IBookService` compiles.  
+**Where:** `Services/BookService.cs`.  
+**What:** implement methods; inject `LibraryDbContext`; move DB + mapping + business workflow out of controller.  
+**Run:** `dotnet build`.  
+**Expect:** `BookService` implements every `IBookService` member; `await` + `Async` EF Core calls; no `HttpContext`.  
+**If it fails:** check `Microsoft.EntityFrameworkCore`, `LibraryDbContext`, `BookEntity`, `BookResponseDto`, `CreateBookRequest`, `ToListAsync`, `SaveChangesAsync`, `FindAsync`, `Add`, `Remove`, `null`, `bool`, `async Task`, return shapes.  
+**Scope check:** `BookService` must remain `Scoped`, matching `Scoped` `LibraryDbContext`.
 
 Inside `Services`, create `BookService.cs`:
 
@@ -160,6 +228,14 @@ Encapsulates Entity Framework Core persistence queries inside a dedicated servic
 
 ### Step 3: Refactor the Controller (`Controllers/BooksController.cs`)
 
+**Checkpoint first:** `BookService` implements `IBookService`.  
+**Where:** `Controllers/BooksController.cs`.  
+**What:** remove `LibraryDbContext`; inject `IBookService`; keep controller thin; map outcomes to `Ok`, `CreatedAtAction`, `NoContent`, `NotFound`, `BadRequest`.  
+**Run:** `dotnet build`.  
+**Expect:** controller has no EF Core calls; no direct `_context.Books`; no `.SaveChangesAsync`; no raw entity DB work.  
+**If it fails:** check constructor injection type, `using LibraryCatalog.Api.Services`, `using LibraryCatalog.Api.DTOs`, `IActionResult`, `Task<IActionResult>`, `nameof(GetById)`, returned `id`, `CreatedAtAction`, `NoContent`, `NotFound`.  
+**Controller responsibility checklist:** parse HTTP, receive validated DTO, call service, choose status, return response. No database, no mapping, no domain validation inside action.
+
 Update `BooksController.cs` to accept `IBookService` via constructor injection:
 
 ```csharp
@@ -218,6 +294,14 @@ public class BooksController : ControllerBase
 
 ### Step 4: Register DI Services & CORS Policy in `Program.cs`
 
+**Checkpoint first:** Controller uses `IBookService`.  
+**Where:** `Program.cs`.  
+**What:** keep `LibraryDbContext` `Scoped`; register `IBookService → BookService` `Scoped`; add named CORS policy; call `UseCors`.  
+**Run:** `dotnet run`.  
+**Expect:** DI resolves `IBookService`; no `Unable to resolve service`; CORS `OPTIONS` + actual request include `Access-Control-Allow-Origin`.  
+**If it fails:** check `builder.Services.AddScoped<IBookService, BookService>()`, `AddDbContext`, namespace `LibraryCatalog.Api.Services`, `AddCors`, policy name matches `UseCors`, `WithOrigins` exact origin no trailing slash, `AllowAnyMethod`, `AllowAnyHeader`, `UseCors` before `UseAuthorization`, no `AllowAnyOrigin` + credentials.  
+**Lifetime check:** don’t register `BookService` `Singleton`; don’t inject `Scoped` `DbContext` into `Singleton`.  
+
 Update `Program.cs` to configure service lifetimes and CORS policies:
 
 ```csharp
@@ -269,6 +353,57 @@ app.Run();
 ---
 
 ### Step 5: Verification & Verification Testing
+
+**Checkpoint first:** App runs; DI + CORS registered.  
+**Where:** terminal + API tester + CORS `OPTIONS`.  
+**What:** verify API + service layer + CORS + lifetimes; inspect DI + JWT concept checklist.  
+**Run:** `dotnet run`.  
+
+**API checklist**
+
+* `GET /api/books` returns `BookResponseDto[]`.
+* `GET /api/books/{id}` returns `BookResponseDto` or `404`.
+* `POST /api/books` accepts `CreateBookRequest`, returns `201`, refresh returns created.
+* `DELETE /api/books/{id}` returns `204`, missing returns `404`.
+* Controller contains no direct `_context`, `DbSet`, `SaveChangesAsync`, or mapping.
+* Unit test `BookService` separately with mocked `LibraryDbContext` / repo or test DB.
+* Test controller separately with mocked `IBookService`; verify status mapping only.
+
+**CORS checklist**
+
+1. `GET http://localhost:5000/api/books` + `Origin: http://localhost:5173`.
+2. `OPTIONS http://localhost:5000/api/books`, `Origin`, `Access-Control-Request-Method: POST`, `Access-Control-Request-Headers: Content-Type`.
+3. `POST` with `Content-Type: application/json`.
+4. Confirm `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`, `Access-Control-Allow-Headers`.
+5. Confirm actual origin string exactly matches `WithOrigins`, no trailing slash.
+6. Confirm `UseCors` runs before `UseAuthorization`.
+7. Confirm preflight request doesn't require auth if your policy requires it.
+
+**DI checklist**
+
+* `Transient` = new instance per resolve; not for DbContext.
+* `Scoped` = one per request; correct for DbContext + service per request.
+* `Singleton` = shared; safe only for immutable cache + thread-safe services; never captive `Scoped`.
+* Constructor injection uses interfaces, not `new BookService()`.
+
+**JWT checklist (conceptual verification)**
+
+* Request has `Authorization: Bearer <token>`.
+* Token has `Header.Payload.Signature`.
+* Signature + issuer + audience + expiry are verified.
+* Claims + roles are read only after verification.
+* `401 Unauthorized` = no/invalid auth; `403 Forbidden` = authenticated but not allowed.
+* No secrets/private keys in source, markdown, logs, screenshots, commits.
+
+**If verification fails, check in this order**
+
+1. Build + server output.
+2. URL + verb + Content-Type + JSON keys.
+3. DI registration + correct lifetime + namespace.
+4. `DbContext` migration + database + scope.
+5. Service return shapes + controller status mapping.
+6. CORS policy name + origin + method + header + middleware order.
+7. JWT `Authorization` header + token validity + issuer/audience + required claims/roles.
 
 1. Start the server:
    ```bash

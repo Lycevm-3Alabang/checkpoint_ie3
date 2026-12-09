@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Code2, Layers, Database, ShieldCheck } from "lucide-react";
+import { BookOpen, TreePine, Snowflake, Layers, Database, ShieldCheck } from "lucide-react";
 
 const navItems = [
   { label: "Home", href: "/", icon: null },
@@ -24,11 +24,11 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center group-hover:shadow-lg group-hover:shadow-indigo-500/20 transition-shadow">
-              <Code2 className="w-5 h-5 text-white" />
+            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-red-600 to-emerald-500 flex items-center justify-center group-hover:shadow-lg group-hover:shadow-red-500/20 transition-shadow">
+              <TreePine className="w-5 h-5 text-white" />
             </div>
             <span className="text-lg font-bold gradient-text hidden sm:inline">
-              API Explainer
+              <Snowflake className="w-4 h-4 inline mr-1" /> API Explainer
             </span>
           </Link>
 
@@ -43,7 +43,7 @@ export default function Navbar() {
                   className={`nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     pathname === item.href ||
                     (isWeekPage && pathname.startsWith(item.href))
-                      ? "text-indigo-400 bg-indigo-500/10"
+                      ? "text-red-300 bg-red-500/10"
                       : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/50"
                   }`}
                 >

@@ -66,6 +66,70 @@
 
 ## Part 3: Step-by-Step Hands-On Tutorial & Exercise
 
+### Tools & Prerequisites
+
+**Required tools**
+
+* **.NET SDK** — version required by your class; commonly .NET 8 LTS or .NET 9. Check `dotnet --version`.
+* **Terminal** — PowerShell, bash, zsh, Windows Terminal, VS Code terminal.
+* **C# editor/IDE** — VS Code + C# Dev Kit, Visual Studio, JetBrains Rider, or equivalent.
+* **Git** — recommended for saving each checkpoint. Check `git --version`.
+* **API testing tool** — `requests.http`, Postman, Insomnia, Swagger UI, curl, or VS Code REST Client.
+* **Browser + DevTools** — inspect Network requests, response status, headers, body.
+
+**Before you start**
+
+1. Confirm SDK:
+
+   ```bash
+   dotnet --version
+   ```
+
+2. Confirm templates and restore/build work on a fresh project:
+
+   ```bash
+   dotnet new webapi -n SetupCheck --use-controllers
+   ```
+
+   then, inside `SetupCheck`, run:
+
+   ```bash
+   dotnet restore
+   ```
+
+   ```bash
+   dotnet build
+   ```
+
+3. Delete `SetupCheck` if it was only a sanity check.
+4. Know your project root folder vs. `Controllers`, `Models`, `Properties`, `Program.cs`.
+5. Know which port `dotnet run` prints; replace `http://localhost:5000` in tests if your app uses `http://localhost:5000` + `/api/books`, `https`, or `http://localhost:50xx`.
+6. Save a known-good commit or copy before refactoring.
+
+**How each step is written**
+
+* **Where** = file/folder to edit.
+* **What** = paste/change.
+* **Run** = command or request to verify.
+* **Expect** = successful output.
+* **If it fails** = first things to check.
+
+**Tutorial flow**
+
+```mermaid
+flowchart TD
+    Tools[Check dotnet + editor + API tester] --> Scaffold[Step 1 scaffold project]
+    Scaffold --> Build1{dotnet build passes?}
+    Build1 -- no --> FixSetup[Fix SDK / restore / folder issue]
+    FixSetup --> Scaffold
+    Build1 -- yes --> Model[Step 2 Book model]
+    Model --> Build2{Build + controller added build?}
+    Build2 -- no --> FixCode[Check namespace / using / property syntax]
+    FixCode --> Build2
+    Build2 -- yes --> Tests[Step 4 test GET/POST/DELETE + 404]
+    Tests --> Done[Save checkpoint]
+```
+
 ### Exercise Goal: Build the `LibraryCatalog.Api` Service from Scratch
 
 Students will step-by-step construct a stateless RESTful Web API representing a University Library Catalog capable of listing, retrieving, creating, and deleting book records.
@@ -74,12 +138,30 @@ Students will step-by-step construct a stateless RESTful Web API representing a 
 
 ### Step 1: Project Scaffolding via .NET CLI
 
+**Where:** terminal, inside a folder where you want the project.
+
+**What:** create project.
+
 Open your terminal or command prompt and run the following command to create a web API project using controller templates:
 
 ```bash
 dotnet new webapi -n LibraryCatalog.Api --use-controllers
 cd LibraryCatalog.Api
 ```
+
+**Run checkpoint:**
+
+```bash
+dotnet restore
+```
+
+```bash
+dotnet build
+```
+
+**Expect:** `Build succeeded`.  
+**If it fails:** check `dotnet --version`, internet/NuGet restore, folder permissions, or use the SDK version required by your class.  
+**Save:** `git init` + first commit if using Git.
 
 #### 🔍 *Why this was done*:
 The `--use-controllers` flag instructs the .NET CLI engine to scaffold the application using traditional controller classes rather than Minimal API lambdas [2, 26].
@@ -90,6 +172,13 @@ Running `dotnet new webapi` without `--use-controllers` defaults to a Minimal AP
 ---
 
 ### Step 2: Define the Domain Model (`Models/Book.cs`)
+
+**Checkpoint first:** Step 1 build succeeded.  
+**Where:** project root; create `Models/Book.cs`.  
+**What:** paste the `Book` class.  
+**Run:** `dotnet build`.  
+**Expect:** build succeeds; type exists.  
+**If it fails:** check namespace, braces, `string.Empty`, semicolons, file location.
 
 Create a folder named `Models` in the project root directory. Inside `Models`, create a file named `Book.cs`:
 
@@ -115,6 +204,13 @@ In production, database entity properties are encapsulated, and incoming payload
 ---
 
 ### Step 3: Implement the Web API Controller (`Controllers/BooksController.cs`)
+
+**Checkpoint first:** `Models/Book.cs` exists and Step 2 build succeeded.  
+**Where:** existing `Controllers/BooksController.cs`; replace scaffolded controller or create new file.  
+**What:** paste controller; keep namespace matching project.  
+**Run:** `dotnet build`.  
+**Expect:** `Build succeeded`; no `CS0246` missing `Book`, no `CS1513` brace errors.  
+**If it fails:** check `using LibraryCatalog.Api.Models;`, controller namespace, `[ApiController]`, `[Route]`, `ControllerBase`, `IActionResult`, `Book` spelling.
 
 Inside the existing `Controllers` folder, create a file named `BooksController.cs`:
 
@@ -197,6 +293,22 @@ A static list (`_books`) is not thread-safe under high concurrent write loads an
 
 ### Step 4: Verification and Endpoint Testing
 
+**Checkpoint first:** Step 3 build succeeded.  
+**Where:** terminal + `requests.http`, Postman, Swagger, curl, or browser.  
+**What:** test every verb + invalid id + bad payload.  
+**Run:** `dotnet run`; copy printed URL; replace `http://localhost:5000`.  
+**Expect:** server prints `Now listening on...`; no build error.  
+**If it fails:** check port conflicts, wrong URL, wrong Content-Type, JSON field names, running stale server, `[Route]`, verb.
+
+**Baseline test checklist**
+
+* `GET /api/books` → `200` + array.
+* `GET /api/books/1` → `200` if seeded id `1`.
+* `GET /api/books/999` → `404`.
+* `POST /api/books` + valid JSON + `Content-Type: application/json` → `201`.
+* `DELETE /api/books/1` → `204` if id `1` exists, `404` if not.
+* `POST /api/books` + malformed JSON → `400`.
+
 Start the application from your terminal:
 
 ```bash
@@ -240,6 +352,17 @@ Content-Type: application/json
 ### 5. Delete Book By ID (Expect 204 No Content)
 DELETE http://localhost:5000/api/books/1
 ```
+
+**If verification fails, check in this order**
+
+1. Server is running; no build error printed.
+2. URL base matches printed port + `/api/books`.
+3. Verb matches `[HttpGet]`, `[HttpPost]`, `[HttpDelete]`.
+4. `Content-Type: application/json` on `POST`.
+5. JSON keys match `Title`, `Author`, `IsAvailable`, `YearPublished` (or `title`, `author`, etc. depending JSON casing; never misspell).
+6. `GET /api/books/1` only works if id `1` exists.
+7. `DELETE` then repeated `GET` returns `404`, not `200`.
+8. `POST` valid payload returns `201`, invalid payload returns `400`, not `500`.
 
 ---
 

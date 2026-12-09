@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, Layers, Database, ShieldCheck, ArrowRight } from "lucide-react";
+import { BookOpen, Layers, Database, ShieldCheck, ArrowRight, Snowflake, TreePine, Gift } from "lucide-react";
 import Mermaid from "@/components/Mermaid";
 
 const weeks = [
@@ -53,14 +53,16 @@ export default function HomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 items-center">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300 mb-5">
-              <BookOpen className="w-4 h-4" /> Visual wiki · markdown-sourced
+              <Snowflake className="w-4 h-4" /> Christmas visual wiki · markdown-sourced
             </div>
-            <h1 className="text-4xl sm:text-6xl font-extrabold leading-tight mb-5 gradient-text">API Lessons, Mapped.</h1>
+            <h1 className="text-4xl sm:text-6xl font-extrabold leading-tight mb-5 gradient-text">
+  <TreePine className="w-10 h-10 inline mr-2 text-emerald-300" /> API Lessons, Mapped.
+</h1>
             <p className="text-lg text-slate-400 leading-relaxed max-w-2xl">
-              A beginner-friendly ASP.NET Core reviewer. Every page renders <strong>`.md` content</strong>; diagrams explain concepts, flows, comparisons, and mappings. No ReactJS lessons.
+              A beginner-friendly ASP.NET Core reviewer. Every page renders <strong>`.md` content</strong>; diagrams explain concepts, flows, comparisons, and mappings. No ReactJS lessons. Frosted diagrams, holly accents, and festive checklists included.
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
-              <Link href="/week1" className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-500 transition-colors">
+              <Link href="/week1" className="inline-flex items-center gap-2 rounded-xl bg-red-700 px-5 py-3 text-sm font-semibold text-white hover:bg-red-600 transition-colors">
                 Start Week 1 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link href="/week1/visuals" className="rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-300 hover:bg-slate-800 transition-colors">

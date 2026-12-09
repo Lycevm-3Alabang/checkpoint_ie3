@@ -66,6 +66,73 @@
 
 ## Part 3: Step-by-Step Hands-On Tutorial & Exercise
 
+### Tools & Prerequisites
+
+**Required tools**
+
+* **.NET SDK + C# editor + terminal** — confirm `dotnet --version`.
+* **Week 2 `LibraryCatalog.Api` project** — with `CreateBookRequest`, `UpdateBookRequest`, `BookResponseDto`, or fresh scaffold.
+* **Git** — backup in-memory version before replacing `_books`.
+* **SQLite** — no separate server needed; file `library.db` will be created. Optional SQLite viewer: `sqlite3`, DB Browser for SQLite, VS Code SQLite extension.
+* **EF Core packages** — `Microsoft.EntityFrameworkCore.Sqlite`, `Microsoft.EntityFrameworkCore.Design`.
+* **`dotnet-ef` CLI tool** — required for `dotnet ef`. Install:
+
+  ```bash
+  dotnet tool install --global dotnet-ef
+  ```
+
+  or update:
+
+  ```bash
+  dotnet tool update --global dotnet-ef
+  ```
+
+* **API testing tool** — `requests.http`, Postman, Insomnia, Swagger UI, curl.
+
+**Before you start**
+
+1. `dotnet build` succeeds.
+2. Week 2 API works with DTOs + validation + ProblemDetails.
+3. `appsettings.json` exists; you can add `ConnectionStrings`.
+4. Stop any running `dotnet run` server before running migrations if SQLite says `database is locked`.
+5. Confirm `dotnet ef --version`.
+6. Know project root vs. generated `Migrations/` folder.
+7. Know printed server port; replace `http://localhost:5000`.
+
+**How each step is written**
+
+* **Checkpoint first** = what must already work.
+* **Where** = file/folder or CLI location.
+* **What** = package, code, config.
+* **Run** = `dotnet restore`, `dotnet build`, `dotnet ef`, `dotnet run`, API test.
+* **Expect** = successful output.
+* **If it fails** = first checks.
+
+**Tutorial flow**
+
+```mermaid
+flowchart TD
+    Start[Week 2 API builds] --> Pkg[Step 1 EF Core packages]
+    Pkg --> Entity[Step 2 BookEntity]
+    Entity --> Context[Step 3 LibraryDbContext]
+    Context --> Program[Step 4 connection + DI registration]
+    Program --> Build1{Build passes?}
+    Build1 -- no --> FixNames[Check namespaces + package + connection + DI]
+    FixNames --> Build1
+    Build1 -- yes --> Cli[dotnet-ef installed?]
+    Cli -- no --> Tool[Install / update dotnet-ef]
+    Tool --> Cli
+    Cli -- yes --> Migrate[Step 5 migrations add + database update]
+    Migrate --> BuildDb{library.db + tables created?}
+    BuildDb -- no --> FixMigration[Check EF CLI + connection + locked db + output]
+    FixMigration --> Migrate
+    BuildDb -- yes --> Async[Step 6 async EF Core controller]
+    Async --> Build2{Build + test CRUD + restart?}
+    Build2 -- no --> FixQuery[Check await + cancellation + mapping + scope + migration]
+    FixQuery --> Build2
+    Build2 -- yes --> Save[Verify persistence across restart]
+```
+
 ### Exercise Goal: Refactor `LibraryCatalog.Api` to Use Relational SQLite Persistence with EF Core
 
 Students will refactor the Week 2 `LibraryCatalog.Api` service to replace in-memory data storage with a persistent SQLite database using Entity Framework Core, asynchronous queries, and migration workflows.
@@ -73,6 +140,13 @@ Students will refactor the Week 2 `LibraryCatalog.Api` service to replace in-mem
 ---
 
 ### Step 1: Install EF Core NuGet Packages
+
+**Checkpoint first:** Week 2 project builds.  
+**Where:** terminal inside `LibraryCatalog.Api`.  
+**What:** install SQLite provider + design-time package.  
+**Run:** paste package commands; then `dotnet restore`; then `dotnet build`.  
+**Expect:** packages restored; `DbContext`, `UseSqlite`, `Set`, EF Core types will resolve after Step 3.  
+**If it fails:** check package name, internet/NuGet restore, project folder, .NET SDK version, package version compatibility.
 
 Open your terminal in the `LibraryCatalog.Api` project directory and run:
 
@@ -91,6 +165,14 @@ To connect to PostgreSQL or SQL Server, you would install `Npgsql.EntityFramewor
 ---
 
 ### Step 2: Define the Database Entity (`Models/BookEntity.cs`)
+
+**Checkpoint first:** EF Core packages restored.  
+**Where:** `Models/BookEntity.cs`.  
+**What:** add persistence entity; keep it separate from API DTOs.  
+**Run:** `dotnet build`.  
+**Expect:** entity type exists; no DTO name conflicts.  
+**If it fails:** check `string.Empty`, `int`, `bool`, namespace, duplicate `Book`, `BookEntity`, property names.  
+**Important:** `BookEntity` = database shape; `CreateBookRequest` / `BookResponseDto` = API contract; don't blindly return entity.
 
 Create or update `Models/BookEntity.cs`:
 
@@ -113,6 +195,13 @@ Defines the database schema structure mapped by EF Core to a `Books` relational 
 ---
 
 ### Step 3: Create the `LibraryDbContext` (`Data/LibraryDbContext.cs`)
+
+**Checkpoint first:** `BookEntity` compiles.  
+**Where:** project root; create `Data/LibraryDbContext.cs`.  
+**What:** inherit `DbContext`; expose `DbSet<BookEntity>`; seed sample data.  
+**Run:** `dotnet build`.  
+**Expect:** `DbContext`, `DbSet`, `Set`, `ModelBuilder`, `HasData` resolve.  
+**If it fails:** check `Microsoft.EntityFrameworkCore`, constructor `DbContextOptions<LibraryDbContext>`, `base(options)`, namespace, `BookEntity` name, seed id uniqueness, `string.Empty` vs `null`.
 
 Create a folder named `Data` in the project root. Inside `Data`, create `LibraryDbContext.cs`:
 
@@ -151,6 +240,13 @@ public class LibraryDbContext : DbContext
 ---
 
 ### Step 4: Register `LibraryDbContext` and Configure Connection String in `Program.cs`
+
+**Checkpoint first:** `LibraryDbContext` compiles.  
+**Where:** `appsettings.json` + `Program.cs`.  
+**What:** add SQLite connection string; register `LibraryDbContext` with `AddDbContext` + `UseSqlite`.  
+**Run:** `dotnet build`.  
+**Expect:** `AddDbContext`, `GetConnectionString`, `UseSqlite` resolve; app config reads `DefaultConnection`.  
+**If it fails:** check JSON commas, `ConnectionStrings`, `DefaultConnection`, `Microsoft.EntityFrameworkCore`, `Microsoft.EntityFrameworkCore.Sqlite`, registration before `builder.Build()`, `Scoped` injection.
 
 Open `appsettings.json` and add the connection string:
 
@@ -207,6 +303,23 @@ app.Run();
 
 ### Step 5: Generate and Apply Database Migrations via CLI
 
+**Checkpoint first:** Step 4 builds; appsettings has `DefaultConnection`.  
+**Where:** terminal inside project root.  
+**What:** create migration + apply it.  
+**Run:**
+
+```bash
+dotnet ef migrations add InitialCreate
+```
+
+```bash
+dotnet ef database update
+```
+
+**Expect:** `Migrations/` files created; `library.db` created; `Books` table + seeded rows created; no `database is locked`.  
+**If it fails:** check `dotnet ef --version`, `Microsoft.EntityFrameworkCore.Design`, `dotnet tool install --global dotnet-ef`, `dotnet restore`, connection string, project root, stop running server, inspect `dotnet ef database update --verbose`.  
+**If migration already exists:** don't blindly delete shared migrations; inspect `Migrations/`, then create a new migration for changes or ask.
+
 In your terminal, execute the following commands:
 
 ```bash
@@ -221,6 +334,25 @@ dotnet ef database update
 ---
 
 ### Step 6: Refactor `BooksController` to Use Async EF Core
+
+**Checkpoint first:** `dotnet ef database update` succeeded; `library.db` + `Books` table exist.  
+**Where:** `Controllers/BooksController.cs`.  
+**What:** inject `LibraryDbContext`; replace static `_books`; use async EF Core; project to DTOs.  
+**Run:** `dotnet run`.  
+**Expect checklist**
+
+* GET list returns seeded + created books.
+* GET one returns `BookResponseDto` or `404`.
+* POST `CreateBookRequest` inserts + returns `201`.
+* DELETE removes + returns `204`.
+* `await` + `Async` methods used; `SaveChangesAsync` called after `Add` / `Remove`.
+* `AsNoTracking()` on read-only queries.
+* `CancellationToken` passed where appropriate.
+* No `Singleton` injection of `Scoped` `DbContext`.
+* No raw entity leaks if Week 2 DTOs are in scope.
+
+**If it fails:** check `Microsoft.EntityFrameworkCore`, `LibraryDbContext`, constructor injection, `await`, `ToListAsync`, `FirstOrDefaultAsync`, `FindAsync`, `SaveChangesAsync`, `Add`, `Remove`, mapping names, migration tables, scope, `CancellationToken`, `id`, `NotFound`, `CreatedAtAction`.  
+**N+1 check:** list-with-related-data queries should use `Include` or `Select`, not per-item queries.
 
 Update `Controllers/BooksController.cs`:
 
@@ -322,6 +454,14 @@ public class BooksController : ControllerBase
 ---
 
 ### Step 7: Verification and Endpoint Testing
+
+**Checkpoint first:** Step 6 builds + app runs.  
+**Where:** `requests.http`, Postman, Swagger, curl.  
+**What:** test create/read + **restart** + inspect DB.  
+**Run:** `dotnet run`; test; stop; start again; test again.  
+**Expect:** created data remains after restart; seed data not duplicated incorrectly; list returns stored rows; `id` increments; `CreatedAtAction` `Location` points to existing GET.  
+**If it fails:** check `library.db` location, migration applied, connection string, `SaveChangesAsync`, correct `DbContext`, correct table, restart same folder, port changed, `Content-Type`, JSON keys.  
+**Optional DB inspection:** `sqlite3 library.db ".tables"`, `sqlite3 library.db "select * from Books;"`, or a SQLite viewer.
 
 Start the API and test persistence:
 
